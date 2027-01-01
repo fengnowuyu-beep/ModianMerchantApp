@@ -762,40 +762,118 @@
   function triggerRongImSend() {
     var ta = doc.querySelector ? doc.querySelector('.talkSession .inputField .input textarea') : null;
     if (!ta) return false;
-    // 优先调用所在 Vue2 组件的 sendFun 方法
+    // 优先调用所在 Vue2 组件的 sendFun 方法（补齐 Enter 键完整字段）
     var cur = ta;
     for (var depth = 0; depth < 8 && cur; depth++) {
       var vm = cur.__vue__;
       if (vm && typeof vm.sendFun === 'function') {
         try {
-          var ev = typeof g.Event === 'function' ? new g.Event('keydown') : { preventDefault: function () {} };
+          var ev = {
+            type: 'keydown',
+            key: 'Enter',
+            code: 'Enter',
+            keyCode: 13,
+            which: 13,
+            shiftKey: false,
+            ctrlKey: false,
+            metaKey: false,
+            preventDefault: function () {},
+            stopPropagation: function () {},
+          };
           vm.sendFun(ev);
           return true;
         } catch (_) {}
       }
       cur = cur.parentNode;
     }
-    // 兜底：派发标准 Enter keydown 事件
+    // 兜底：派发标准 Enter keydown 事件（确保 keyCode/which 均可读取）
     if (typeof g.KeyboardEvent === 'function' && typeof ta.dispatchEvent === 'function') {
-      ta.dispatchEvent(new g.KeyboardEvent('keydown', {
+      var kev = new g.KeyboardEvent('keydown', {
         key: 'Enter',
         code: 'Enter',
         keyCode: 13,
         which: 13,
         bubbles: true,
         cancelable: true,
-      }));
+      });
+      try {
+        Object.defineProperty(kev, 'keyCode', { value: 13 });
+        Object.defineProperty(kev, 'which', { value: 13 });
+      } catch (_) {}
+      ta.dispatchEvent(kev);
       return true;
     }
     return false;
   }
 
+  function scrollRongImToBottom() {
+    var msgList = doc.querySelector ? doc.querySelector('.itemList') : null;
+    if (msgList && typeof msgList.scrollHeight === 'number') {
+      msgList.scrollTop = msgList.scrollHeight;
+    }
+  }
+
   var rongDelegated = false;
+  var rongViewportBound = false;
   function enhanceRongImMobile() {
     var htmlEl = doc.documentElement;
     if (!htmlEl || !htmlEl.classList || !htmlEl.classList.contains('md-page-rongim')) return;
     if (!htmlEl.getAttribute('data-md-im-pane')) {
       htmlEl.setAttribute('data-md-im-pane', 'list');
+    }
+
+    // 标记非 .center 内部的页面大 header，确保 chat/orders 模式下无残留占位
+    if (doc.querySelectorAll) {
+      var headers = doc.querySelectorAll('.home .header');
+      for (var hi = 0; hi < headers.length; hi++) {
+        var hdr = headers[hi];
+        if (!hdr || (hdr.closest && hdr.closest('.center'))) continue;
+        if (hdr.classList && !hdr.classList.contains('md-im-page-header')) {
+          hdr.classList.add('md-im-page-header');
+        }
+        var hp = hdr.parentNode;
+        if (
+          hp &&
+          hp.classList &&
+          !hp.classList.contains('home') &&
+          hp.querySelector &&
+          !hp.querySelector('.center') &&
+          !hp.classList.contains('md-im-page-header')
+        ) {
+          hp.classList.add('md-im-page-header');
+        }
+      }
+    }
+
+    // 为 .home 与 .center 之间的中间包装层补充弹性容器类
+    var homeEl = doc.querySelector ? doc.querySelector('.home') : null;
+    var centerEl = doc.querySelector ? doc.querySelector('.home .center') : null;
+    if (homeEl && centerEl) {
+      var anc = centerEl.parentNode;
+      while (anc && anc !== homeEl && anc !== doc.body) {
+        if (anc.classList && !anc.classList.contains('md-im-flex-parent')) {
+          anc.classList.add('md-im-flex-parent');
+        }
+        anc = anc.parentNode;
+      }
+    }
+
+    if (!rongViewportBound) {
+      rongViewportBound = true;
+      var onVpResize = function () {
+        if (
+          htmlEl.classList &&
+          htmlEl.classList.contains('md-page-rongim') &&
+          htmlEl.getAttribute('data-md-im-pane') === 'chat'
+        ) {
+          g.setTimeout(scrollRongImToBottom, 60);
+        }
+      };
+      if (g.visualViewport && typeof g.visualViewport.addEventListener === 'function') {
+        g.visualViewport.addEventListener('resize', onVpResize);
+      } else if (typeof g.addEventListener === 'function') {
+        g.addEventListener('resize', onVpResize);
+      }
     }
 
     if (!rongDelegated && typeof doc.addEventListener === 'function') {
@@ -865,6 +943,20 @@
         triggerRongImSend();
       });
       inputWrap.appendChild(sendBtn);
+    }
+
+    var chatTa = doc.querySelector ? doc.querySelector('.talkSession .inputField .input textarea') : null;
+    if (chatTa && !chatTa.__mdFocusBound && typeof chatTa.addEventListener === 'function') {
+      chatTa.__mdFocusBound = true;
+      chatTa.addEventListener('focus', function () {
+        g.setTimeout(function () {
+          scrollRongImToBottom();
+          if (typeof chatTa.scrollIntoView === 'function') {
+            try { chatTa.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+          }
+        }, 150);
+        g.setTimeout(scrollRongImToBottom, 350);
+      });
     }
   }
 

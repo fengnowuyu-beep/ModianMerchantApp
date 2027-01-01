@@ -45,9 +45,17 @@ for (const mustHave of [
   '#md-im-back-btn',
   '#md-im-orders-btn',
   '#md-im-order-back',
+  '.md-im-page-header',
+  '.md-im-flex-parent',
 ]) {
   assert.ok(cssSrc.includes(mustHave), `CSS 缺少关键选择器: ${mustHave}`);
 }
+// 确认 chat 模式下不再依赖易失效的直接子代 .home > .header，并启用 fixed 全屏贴合防止输入框被裁切
+assert.ok(!cssSrc.includes('[data-md-im-pane="chat"] .home > .header'), '不应再依赖 .home > .header 隐藏聊天大 header');
+assert.ok(!cssSrc.includes('[data-md-im-pane="orders"] .home > .header'), '不应再依赖 .home > .header 隐藏订单大 header');
+assert.ok(/\[data-md-im-pane="chat"\]\s+\.home\s+\.center[\s\S]*?position:\s*fixed\s*!important;/.test(cssSrc), 'chat 模式 .center 应固定贴合视口四边');
+assert.ok(/#md-im-send-btn\s*\{[\s\S]*?position:\s*static\s*!important;/.test(cssSrc), '发送按钮应改为稳健 Flex 子项而非绝对定位');
+assert.ok(/\.inputField\s+\.input\s+textarea\s*\{[\s\S]*?pointer-events:\s*auto\s*!important;/.test(cssSrc), '聊天输入框必须确保可点击聚焦');
 // 确认窄屏下 .tips-pop 不再强制单行裁切，且无重复定义 .chats-box grid-template-areas
 assert.equal((cssSrc.match(/grid-template-areas:\s*none\s*!important;/g) || []).length, 2, '仅图表与结算卡片各保留1处 grid-template-areas: none');
 assert.ok(!/\.tips-pop\s*\{[^}]*white-space:\s*nowrap/s.test(cssSrc), '.tips-pop 不应强制 nowrap 导致窄屏裁切');
@@ -375,9 +383,10 @@ assert.equal(win.__modianDebug.classifyPage('www.modian.com', '/message/list'), 
 
 doc.documentElement.classList.add('md-app-mobile', 'md-page-rongim');
 let sendFunCalled = 0;
+let lastSendEvent = null;
 const mockTextarea = {
   value: '您好，已为您安排补发',
-  parentNode: { __vue__: { sendFun: () => { sendFunCalled++; } } },
+  parentNode: { __vue__: { sendFun: (ev) => { sendFunCalled++; lastSendEvent = ev; } } },
   dispatchEvent: () => {},
 };
 const origDocQs = doc.querySelector;
@@ -394,6 +403,7 @@ assert.equal(doc.documentElement.getAttribute('data-md-im-pane'), 'list', '返�
 assert.equal(win.__modianHandleBack(), '', '在会话列表时交回原生返回逻辑');
 assert.equal(win.__modianDebug.triggerRongImSend(), true);
 assert.equal(sendFunCalled, 1, '手机发送按钮应触发 Vue sendFun');
+assert.ok(lastSendEvent && lastSendEvent.keyCode === 13 && lastSendEvent.key === 'Enter', '发送事件应包含 keyCode=13 与 key=Enter');
 doc.querySelector = origDocQs;
 console.log('[PASS] RongIM 三视图切换、返回键联动与发送按钮校验通过');
 

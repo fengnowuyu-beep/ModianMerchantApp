@@ -135,6 +135,7 @@ public class MainActivity extends Activity implements
     private boolean isLoginPage = false;
     private boolean isSubsitePage = false;
     private boolean isServicePage = false;
+    private boolean isImeVisible = false;
     private String lastUrl = ModianRoutes.HOME_URL;
     private String pendingAutofillAccountKey = null;
     private ValueCallback<Uri[]> pendingFileCallback = null;
@@ -236,12 +237,32 @@ public class MainActivity extends Activity implements
         rootContainer.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override
             public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
-                int top = insets.getSystemWindowInsetTop();
-                int bottom = insets.getSystemWindowInsetBottom();
+                int top;
+                int bottom;
+                if (android.os.Build.VERSION.SDK_INT >= 30) {
+                    android.graphics.Insets sysBars = insets.getInsets(WindowInsets.Type.systemBars());
+                    android.graphics.Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                    top = sysBars.top;
+                    bottom = Math.max(sysBars.bottom, ime.bottom);
+                    boolean nextImeVisible = insets.isVisible(WindowInsets.Type.ime()) && ime.bottom > sysBars.bottom;
+                    if (nextImeVisible != isImeVisible) {
+                        isImeVisible = nextImeVisible;
+                        updateBottomNavVisibility();
+                    }
+                } else {
+                    top = insets.getSystemWindowInsetTop();
+                    bottom = insets.getSystemWindowInsetBottom();
+                }
                 v.setPadding(0, top, 0, bottom);
                 return insets;
             }
         });
+    }
+
+    private void updateBottomNavVisibility() {
+        int vis = (isLoginPage || isImeVisible) ? View.GONE : View.VISIBLE;
+        if (bottomNav != null) bottomNav.setVisibility(vis);
+        if (bottomDivider != null) bottomDivider.setVisibility(vis);
     }
 
     private void wireListeners() {
@@ -639,8 +660,7 @@ public class MainActivity extends Activity implements
         btnAccountSwitch.setVisibility(View.VISIBLE);
         btnModeToggle.setVisibility(View.VISIBLE);
         btnMore.setVisibility(View.VISIBLE);
-        bottomNav.setVisibility(View.VISIBLE);
-        bottomDivider.setVisibility(View.VISIBLE);
+        updateBottomNavVisibility();
         btnBackBackend.setVisibility(isSubsitePage && !isServicePage ? View.VISIBLE : View.GONE);
 
         if (activeTab == Tab.WORKSPACE) {

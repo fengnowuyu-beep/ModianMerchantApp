@@ -98,6 +98,8 @@ public class ModianWebViewManager {
         cm.setAcceptCookie(true);
         cm.setAcceptThirdPartyCookies(webView, true);
 
+        webView.setFocusable(true);
+        webView.setFocusableInTouchMode(true);
         webView.addJavascriptInterface(jsBridge, "ModianBridge");
         webView.setWebViewClient(new Client());
         webView.setWebChromeClient(new ChromeClient());

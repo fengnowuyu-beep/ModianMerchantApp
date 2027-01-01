@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 极简几何「枫叶-M」左翼 -->
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M32.19,43.39 Q31.20,41.20 33.39,42.19 L45.50,47.65 Q47.60,48.60 48.47,50.73 L53.01,61.79 Q54.00,64.20 51.61,63.18 L40.99,58.62 Q38.60,57.60 37.53,55.23 Z" />
+
+    <!-- 极简几何「枫叶-M」右翼 -->
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M70.47,55.23 Q69.40,57.60 67.01,58.62 L56.39,63.18 Q54.00,64.20 54.99,61.79 L59.53,50.73 Q60.40,48.60 62.50,47.65 L74.61,42.19 Q76.80,41.20 75.81,43.39 Z" />
+
+    <!-- 极简圆角叶柄（置于中冠下方以获得利落交接） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54.00,62.00 A1.80,1.80 0 0,1 55.80,63.80 L55.80,75.80 A1.80,1.80 0 0,1 54.00,77.60 A1.80,1.80 0 0,1 52.20,75.80 L52.20,63.80 A1.80,1.80 0 0,1 54.00,62.00 Z" />
+
+    <!-- 极简几何中冠主叶 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52.75,31.28 Q54.00,29.00 55.25,31.28 L62.59,44.61 Q63.80,46.80 62.57,48.98 L55.18,62.11 Q54.00,64.20 52.82,62.11 L45.43,48.98 Q44.20,46.80 45.41,44.61 Z" />
+</vector>

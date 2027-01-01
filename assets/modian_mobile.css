@@ -1118,18 +1118,38 @@ html.md-app-mobile.md-page-cs .page_footer {
 /* 11.2 RongIM 在线客服：手机单屏三视图切换（list / chat / orders） */
 html.md-app-mobile.md-page-rongim,
 html.md-app-mobile.md-page-rongim body,
-html.md-app-mobile.md-page-rongim .home {
+html.md-app-mobile.md-page-rongim #app,
+html.md-app-mobile.md-page-rongim .home,
+html.md-app-mobile.md-page-rongim .home.order {
   width: 100% !important;
   max-width: 100vw !important;
   min-width: 0 !important;
-  height: 100vh !important;
-  max-height: 100vh !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
   overflow: hidden !important;
   background: #ffffff !important;
 }
 
+html.md-app-mobile.md-page-rongim .home,
+html.md-app-mobile.md-page-rongim .home.order,
+html.md-app-mobile.md-page-rongim .md-im-flex-parent {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+
+html.md-app-mobile.md-page-rongim .md-im-flex-parent {
+  flex: 1 1 auto !important;
+  height: 0 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
 html.md-app-mobile.md-page-rongim .home .header,
 html.md-app-mobile.md-page-rongim .home.order .header {
+  flex: none !important;
   width: 100% !important;
   max-width: 100% !important;
   padding: 8px 12px !important;
@@ -1196,9 +1216,13 @@ html.md-app-mobile.md-page-rongim .home .header .install-dialog .keywork {
   margin-left: 0 !important;
 }
 
-/* 列表模式隐藏顶部重复大header以留出最大会话空间 */
-html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .home > .header,
-html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home > .header {
+/* 对话/订单模式隐藏顶部大header，避免挤占底部输入框空间 */
+html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .home .header,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .home.order .header,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .md-im-page-header,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .header,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home.order .header,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .md-im-page-header {
   display: none !important;
 }
 
@@ -1206,31 +1230,59 @@ html.md-app-mobile.md-page-rongim .home .center,
 html.md-app-mobile.md-page-rongim .home.order .center {
   width: 100% !important;
   max-width: 100vw !important;
-  padding-bottom: 0 !important;
   margin: 0 !important;
-  height: calc(100vh - 54px) !important;
+  padding: 0 !important;
+  flex: 1 1 auto !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
   overflow: hidden !important;
 }
 
 html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .home .center,
-html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center {
-  height: 100vh !important;
+html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .home.order .center,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home.order .center {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 20 !important;
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
 }
 
 html.md-app-mobile.md-page-rongim .home .center .main,
 html.md-app-mobile.md-page-rongim .home.order .center .main {
   width: 100% !important;
   float: none !important;
+  flex: 1 1 auto !important;
   height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
 }
 
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList {
   margin-top: 0 !important;
   width: 100% !important;
+  flex: 1 1 auto !important;
   height: 100% !important;
+  min-height: 0 !important;
   border: none !important;
   display: flex !important;
   flex-direction: column !important;
+  overflow: hidden !important;
 }
 
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .top {
@@ -1289,6 +1341,7 @@ html.md-app-mobile.md-page-rongim .home .center .main .sessionList .opDown {
   top: 46px !important;
   width: min(86vw, 280px) !important;
   border-radius: 10px !important;
+  z-index: 100 !important;
 }
 
 /* 三视图显隐控制 */
@@ -1346,9 +1399,12 @@ html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .friend
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession {
   float: none !important;
   width: 100% !important;
+  flex: 1 1 auto !important;
   height: 100% !important;
+  min-height: 0 !important;
   display: flex !important;
   flex-direction: column !important;
+  overflow: hidden !important;
 }
 
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .op_field {
@@ -1356,6 +1412,14 @@ html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSe
   height: 0 !important;
   min-height: 0 !important;
   width: 100% !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .op_field .itemList {
+  height: 100% !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
 }
 
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .op_field .itemList .item {
@@ -1387,14 +1451,22 @@ html.md-app-mobile.md-page-rongim .cont .card .mall .mallCont {
 /* 输入框区域 + 手机「发送」按钮 */
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField {
   flex: none !important;
-  height: 112px !important;
   width: 100% !important;
+  height: auto !important;
+  min-height: 98px !important;
+  display: flex !important;
+  flex-direction: column !important;
   background: #fafafa !important;
   border-top: 1px solid #e4e7ec !important;
+  position: relative !important;
+  z-index: 5 !important;
 }
 
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .op {
-  height: 36px !important;
+  flex: none !important;
+  height: 34px !important;
+  display: flex !important;
+  align-items: center !important;
   padding: 0 12px !important;
   overflow-x: auto !important;
   gap: 14px !important;
@@ -1406,22 +1478,50 @@ html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSe
 }
 
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .op i {
-  line-height: 36px !important;
+  line-height: 34px !important;
   font-size: 16px !important;
 }
 
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .input {
-  height: 74px !important;
-  padding: 8px 76px 10px 12px !important;
+  flex: none !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 60px !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  padding: 6px 10px 8px 10px !important;
   position: relative !important;
 }
 
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .input > *:not(#md-im-send-btn):not(.remark) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .input textarea {
-  font-size: 14px !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 92px !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  color: #1a1a1a !important;
   background: #ffffff !important;
-  border: 1px solid #e4e7ec !important;
-  border-radius: 8px !important;
-  padding: 6px 8px !important;
+  border: 1px solid #d0d7de !important;
+  border-radius: 10px !important;
+  padding: 8px 10px !important;
+  resize: none !important;
+  outline: none !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  box-sizing: border-box !important;
 }
 
 html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .input .remark {
@@ -1466,31 +1566,36 @@ html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSe
 }
 
 #md-im-send-btn {
-  position: absolute;
-  right: 10px;
-  bottom: 14px;
-  width: 58px;
-  height: 36px;
-  border: none;
-  border-radius: 18px;
-  background: #00c4a1;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+  position: static !important;
+  flex: none !important;
+  width: 60px !important;
+  height: 44px !important;
+  border: none !important;
+  border-radius: 10px !important;
+  background: #00c4a1 !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
 }
 
 /* 买家订单面板视图 */
 html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center .orderField {
   float: none !important;
   width: 100% !important;
-  height: 100vh !important;
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  min-height: 0 !important;
   margin-top: 0 !important;
   border: none !important;
   background: #f4f5f7 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
 }
 
 html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center .orderField .top {
+  flex: none !important;
   height: 46px !important;
   background: #ffffff !important;
 }
@@ -1501,10 +1606,21 @@ html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center .order
 }
 
 html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center .orderField .order_list {
-  height: calc(100vh - 92px) !important;
+  flex: 1 1 auto !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
 }
 
 /* RongIM 各类弹窗（商品/众筹/历史消息/视频）限宽防出屏 */
+html.md-app-mobile.md-page-rongim .mallDialogBg,
+html.md-app-mobile.md-page-rongim .zhongchouDialogBg,
+html.md-app-mobile.md-page-rongim .historyDialogBg,
+html.md-app-mobile.md-page-rongim .videoDialog {
+  z-index: 9999 !important;
+}
+
 html.md-app-mobile.md-page-rongim .mallDialogBg .mallDialog,
 html.md-app-mobile.md-page-rongim .zhongchouDialogBg .zhongchouDialog,
 html.md-app-mobile.md-page-rongim .historyDialogBg .historyDialog {
@@ -1517,6 +1633,7 @@ html.md-app-mobile.md-page-rongim .historyDialogBg .historyDialog {
   transform: none !important;
   border-radius: 12px !important;
   overflow: hidden !important;
+  z-index: 9999 !important;
 }
 
 html.md-app-mobile.md-page-rongim .mallDialogBg .mallDialog > i,
