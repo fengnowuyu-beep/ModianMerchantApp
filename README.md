@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" width="108" alt="摩点·听枫商家版 Logo" />
+</p>
+
 # 摩点·听枫商家版（ModianMerchantApp）
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-00C4A1.svg)
