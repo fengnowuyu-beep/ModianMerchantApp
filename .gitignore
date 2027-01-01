@@ -1,0 +1,11 @@
+/build/
+/dist/
+/keystore/
+*.jks
+*.keystore
+*.p12
+*.apk
+*.idsig
+signing.local.json
+.DS_Store
+Thumbs.db

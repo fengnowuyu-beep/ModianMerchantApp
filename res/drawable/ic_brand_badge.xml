@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Rounded square deep teal-jade base -->
+    <path android:pathData="M24,0 L84,0 A24,24 0 0,1 108,24 L108,84 A24,24 0 0,1 84,108 L24,108 A24,24 0 0,1 0,84 L0,24 A24,24 0 0,1 24,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="108"
+                android:endY="108">
+                <item android:offset="0.0" android:color="#0E3F3B" />
+                <item android:offset="0.55" android:color="#08282B" />
+                <item android:offset="1.0" android:color="#05161F" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Upper-right jade glow -->
+    <path android:pathData="M80,22 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="80"
+                android:centerY="22"
+                android:gradientRadius="42">
+                <item android:offset="0.0" android:color="#4000E5BC" />
+                <item android:offset="1.0" android:color="#0000C4A1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Sleek jade cradle -->
+    <path
+        android:pathData="M22,66.5 C29.5,67 38.5,72.2 54,78.4 C69.5,72.2 78.5,67 86,66.5 C88.2,66.4 89.2,68.6 87.8,70.4 C79.8,80.2 68.4,86.2 54,88.6 C39.6,86.2 28.2,80.2 20.2,70.4 C18.8,68.6 19.8,66.4 22,66.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="20"
+                android:startY="66"
+                android:endX="88"
+                android:endY="88">
+                <item android:offset="0.0" android:color="#39F3CF" />
+                <item android:offset="1.0" android:color="#009B80" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Golden-vermilion 5-point Maple Leaf -->
+    <path
+        android:pathData="M54,18 C56.2,24 59,30.2 61.6,34.8 C66.8,32.8 73.4,30.8 79.4,29.8 C77.2,35.8 73.8,41.2 70.8,45.2 C76.2,46.2 81.2,47.8 85.6,50.5 C79.6,54.8 72.4,58.2 65.8,60.0 C66.0,62.4 66.2,64.6 66.2,65.8 C61.6,65.8 58.6,66.0 55.6,66.8 L55.6,74.2 C55.6,75.2 52.4,75.2 52.4,74.2 L52.4,66.8 C49.4,66.0 46.4,65.8 41.8,65.8 C41.8,64.6 42.0,62.4 42.2,60.0 C35.6,58.2 28.4,54.8 22.4,50.5 C26.8,47.8 31.8,46.2 37.2,45.2 C34.2,41.2 30.8,35.8 28.6,29.8 C34.6,30.8 41.2,32.8 46.4,34.8 C49.0,30.2 51.8,24 54,18 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="18"
+                android:endX="54"
+                android:endY="75">
+                <item android:offset="0.0" android:color="#FFEB99" />
+                <item android:offset="0.44" android:color="#FF9E2C" />
+                <item android:offset="1.0" android:color="#D6322C" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle right shadow fold -->
+    <path
+        android:pathData="M54,18 C56.2,24 59,30.2 61.6,34.8 C66.8,32.8 73.4,30.8 79.4,29.8 C77.2,35.8 73.8,41.2 70.8,45.2 C76.2,46.2 81.2,47.8 85.6,50.5 C79.6,54.8 72.4,58.2 65.8,60.0 C66.0,62.4 66.2,64.6 66.2,65.8 C61.6,65.8 58.6,66.0 55.6,66.8 L55.6,74.2 C55.6,74.8 54.8,75.0 54,75.0 Z"
+        android:fillColor="#247A1C1C" />
+
+    <!-- Leaf veins -->
+    <path
+        android:pathData="M54,66.2 L54,28.5 M54,54.2 L35.8,36.8 M54,54.2 L72.2,36.8 M54,58.8 L31.6,51.4 M54,58.8 L76.4,51.4"
+        android:fillColor="#00000000"
+        android:strokeColor="#CCFFF5CC"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

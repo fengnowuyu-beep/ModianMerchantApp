@@ -1,0 +1,1631 @@
+/* 摩点商家台 - 全站移动端自适应重排样式表
+ * 作用范围：仅在 html.md-app-mobile 激活时生效，支持一键切换「适配 / PC原版」。
+ * 安全原则：纯视觉重排，绝不隐藏任何业务表单、操作按钮或提交控件。
+ */
+
+html.md-app-mobile,
+html.md-app-mobile body {
+  width: 100% !important;
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+  -webkit-text-size-adjust: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html.md-app-mobile *,
+html.md-app-mobile *::before,
+html.md-app-mobile *::after {
+  box-sizing: border-box;
+}
+
+/* ================= 1. member.modian.com 外壳去冗余 ================= */
+html.md-app-mobile.md-host-member #initiate_header,
+html.md-app-mobile.md-host-member .header[data-v-21287048],
+html.md-app-mobile.md-host-member .pc-wrap > .header,
+html.md-app-mobile.md-host-member .side[data-v-1852701e],
+html.md-app-mobile.md-host-member .pc-wrap > .wrap > .side,
+html.md-app-mobile.md-host-member .footer[data-v-693e0366],
+html.md-app-mobile.md-host-member .pc-wrap .footer,
+html.md-app-mobile.md-host-member .fixed-box[data-v-1cbbfdef] {
+  display: none !important;
+}
+
+html.md-app-mobile.md-host-member .pc-wrap,
+html.md-app-mobile.md-host-member .pc-wrap .wrap,
+html.md-app-mobile.md-host-member .pc-wrap .wrap .mian-box,
+html.md-app-mobile.md-host-member .pc-wrap .wrap .mian-box .main-cont,
+html.md-app-mobile.md-host-member .pc-wrap .wrap .mian-box .main,
+html.md-app-mobile.md-host-member .pc-wrap .main,
+html.md-app-mobile.md-host-member .pc-wrap .wrap .mian-box .index_score_activity {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100vw !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+}
+
+html.md-app-mobile.md-host-member .pc-wrap .wrap {
+  display: block !important;
+}
+
+html.md-app-mobile.md-host-member .pc-wrap .wrap .mian-box .main,
+html.md-app-mobile.md-host-member .pc-wrap .main {
+  padding: 10px 10px 32px 10px !important;
+  background: #f4f5f7 !important;
+}
+
+html.md-app-mobile.md-host-member .pc-wrap .wrap .mian-box .main > :first-child {
+  min-height: 0 !important;
+}
+
+/* 顶部步骤条/发起页精简兼容 */
+html.md-app-mobile.md-host-member .stepHeaderTop,
+html.md-app-mobile.md-host-member .stepHeaderTop .stepHeaderInner,
+html.md-app-mobile.md-host-member .step_name,
+html.md-app-mobile.md-host-member .stepFooter,
+html.md-app-mobile.md-host-member .stepFooter .opFooter .inner,
+html.md-app-mobile.md-host-member .stepFooter .normalFooter .inner,
+html.md-app-mobile.md-host-member .home .firstTips .tipTitle,
+html.md-app-mobile.md-host-member .home .firstTips .tips,
+html.md-app-mobile.md-host-member .column .column_fix,
+html.md-app-mobile.md-host-member .main header {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+/* ================= 2. 覆盖全站60+业务chunk固定大宽容器 ================= */
+html.md-app-mobile.md-host-member .content,
+html.md-app-mobile.md-host-member .box,
+html.md-app-mobile.md-host-member .main-wrap,
+html.md-app-mobile.md-host-member .main .main-wrap,
+html.md-app-mobile.md-host-member .index-wrap-big,
+html.md-app-mobile.md-host-member .index-wrap-big .index-wrap-left,
+html.md-app-mobile.md-host-member .index-wrap-big .index-wrap-right,
+html.md-app-mobile.md-host-member .update_inner,
+html.md-app-mobile.md-host-member .member_inner,
+html.md-app-mobile.md-host-member .erp_inner,
+html.md-app-mobile.md-host-member .goal_inner,
+html.md-app-mobile.md-host-member .goal_order,
+html.md-app-mobile.md-host-member .goal_list,
+html.md-app-mobile.md-host-member .add_goals,
+html.md-app-mobile.md-host-member .add_goals .content .col .cont,
+html.md-app-mobile.md-host-member .vote_inner,
+html.md-app-mobile.md-host-member .vote_total_info,
+html.md-app-mobile.md-host-member .vote_single_col,
+html.md-app-mobile.md-host-member .vote_single_col p,
+html.md-app-mobile.md-host-member .vote_edit,
+html.md-app-mobile.md-host-member .addQuestion,
+html.md-app-mobile.md-host-member .vote_column,
+html.md-app-mobile.md-host-member .draw_inner,
+html.md-app-mobile.md-host-member .draw_inner .success .example,
+html.md-app-mobile.md-host-member .rednote_inner,
+html.md-app-mobile.md-host-member .create_rednote_inner,
+html.md-app-mobile.md-host-member .score_inner,
+html.md-app-mobile.md-host-member .create_score_inner,
+html.md-app-mobile.md-host-member .task_inner,
+html.md-app-mobile.md-host-member .miner_inner,
+html.md-app-mobile.md-host-member .main_field,
+html.md-app-mobile.md-host-member .main_field .left,
+html.md-app-mobile.md-host-member .main_field .right,
+html.md-app-mobile.md-host-member .main_field .right .goal_task,
+html.md-app-mobile.md-host-member .main_field .right .bg,
+html.md-app-mobile.md-host-member .main_field .column .items .item,
+html.md-app-mobile.md-host-member .share_field .share .column,
+html.md-app-mobile.md-host-member .spread-box,
+html.md-app-mobile.md-host-member .spread-add-info,
+html.md-app-mobile.md-host-member .ticket-info,
+html.md-app-mobile.md-host-member .tax-page,
+html.md-app-mobile.md-host-member .shop-certificate-page,
+html.md-app-mobile.md-host-member .page-main,
+html.md-app-mobile.md-host-member .gonghuo,
+html.md-app-mobile.md-host-member .module-box,
+html.md-app-mobile.md-host-member .second-box .mian-info .item .link-info,
+html.md-app-mobile.md-host-member .rewards_list,
+html.md-app-mobile.md-host-member .rewards_list .list .item .top .left .refuse_txt,
+html.md-app-mobile.md-host-member .edit_reward,
+html.md-app-mobile.md-host-member .edit_reward .edit_col,
+html.md-app-mobile.md-host-member .valid_bank_account_list,
+html.md-app-mobile.md-host-member .pro_info,
+html.md-app-mobile.md-host-member .field_border,
+html.md-app-mobile.md-host-member .current_goods_border,
+html.md-app-mobile.md-host-member .rules,
+html.md-app-mobile.md-host-member .rules .rule_column .rule_item,
+html.md-app-mobile.md-host-member .rules .rule_field .rule_item .rule_detail .el-select,
+html.md-app-mobile.md-host-member .rules .rule_field .rule_item .rule_detail .el-radio__label .reward_list .el-select,
+html.md-app-mobile.md-host-member .more_icon_box,
+html.md-app-mobile.md-host-member .more_show_line,
+html.md-app-mobile.md-host-member .tips_bg,
+html.md-app-mobile.md-host-member .top_tips,
+html.md-app-mobile.md-host-member .activity_tips,
+html.md-app-mobile.md-host-member .reward_list,
+html.md-app-mobile.md-host-member .banner_box,
+html.md-app-mobile.md-host-member .banner_box .col_title,
+html.md-app-mobile.md-host-member .banner_box .two_col_box,
+html.md-app-mobile.md-host-member .banner_box .two_col_box .col_item,
+html.md-app-mobile.md-host-member .add_field,
+html.md-app-mobile.md-host-member .add_btn,
+html.md-app-mobile.md-host-member .tool-tip,
+html.md-app-mobile.md-host-member .rule_content,
+html.md-app-mobile.md-host-member .export-progress,
+html.md-app-mobile.md-host-member .upload_list .upload_item,
+html.md-app-mobile.md-host-member .upload_list .upload_item .up_field,
+html.md-app-mobile.md-host-member .upload_list .upload_item .up_field .upload_column .upload_dash,
+html.md-app-mobile.md-host-member .upload_list .upload_item .up_field .upload_column input,
+html.md-app-mobile.md-host-member .cancel_field .update_title,
+html.md-app-mobile.md-host-member .dialog_example .dialog_content,
+html.md-app-mobile.md-host-member .dialog .content,
+html.md-app-mobile.md-host-member .dialog .content.isCrop,
+html.md-app-mobile.md-host-member .html-from-editor,
+html.md-app-mobile.md-host-member .audio_field,
+html.md-app-mobile.md-host-member .el-collapse .rednote_tips,
+html.md-app-mobile.md-host-member .el-collapse .el-image.pc-image,
+html.md-app-mobile.md-host-member .cont .el-image.pc-image,
+html.md-app-mobile.md-host-member .el-textarea,
+html.md-app-mobile.md-host-member [data-md-fluid="1"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 项目概览/创建更新/双栏卡片自动改为单列竖排 */
+html.md-app-mobile.md-host-member .index-wrap-big,
+html.md-app-mobile.md-host-member .two_col_box,
+html.md-app-mobile.md-host-member .main_field,
+html.md-app-mobile.md-host-member .box .preview-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap-big .index-wrap-left,
+html.md-app-mobile.md-host-member .index-wrap-big .index-wrap-right {
+  flex: none !important;
+  width: 100% !important;
+}
+
+/* 发货管理/订单管理/创建更新内边距舒缓 */
+html.md-app-mobile.md-host-member .update_inner,
+html.md-app-mobile.md-host-member .member_inner,
+html.md-app-mobile.md-host-member .erp_inner,
+html.md-app-mobile.md-host-member .goal_inner,
+html.md-app-mobile.md-host-member .draw_inner,
+html.md-app-mobile.md-host-member .rednote_inner,
+html.md-app-mobile.md-host-member .vote_inner,
+html.md-app-mobile.md-host-member .score_inner,
+html.md-app-mobile.md-host-member .task_inner,
+html.md-app-mobile.md-host-member .spread-box {
+  padding: 12px !important;
+  border-radius: 10px !important;
+}
+
+/* 创建更新页与TinyMCE编辑器专项适配（补充 .md-update-preview-box 兼容老WebView） */
+html.md-app-mobile.md-host-member .box:has(.previewEditor),
+html.md-app-mobile.md-host-member .box.md-update-preview-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+html.md-app-mobile.md-host-member .box .main-wrap .update_inner .column {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+html.md-app-mobile.md-host-member .box .main-wrap .update_inner .column .el-input,
+html.md-app-mobile.md-host-member .box .main-wrap .update_inner .column .editor,
+html.md-app-mobile.md-host-member .tox-tinymce {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .tox .tox-toolbar,
+html.md-app-mobile.md-host-member .tox .tox-toolbar__primary {
+  flex-wrap: wrap !important;
+}
+
+html.md-app-mobile.md-host-member .box .previewEditor {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  position: static !important;
+  overflow-x: auto !important;
+}
+
+html.md-app-mobile.md-host-member .box .previewEditor .content,
+html.md-app-mobile.md-host-member .box .previewEditor .content .inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* ================= 3. Element Plus 全套移动端精调 ================= */
+html.md-app-mobile .el-table {
+  width: 100% !important;
+  max-width: 100% !important;
+  font-size: 12px !important;
+}
+
+html.md-app-mobile .el-table__inner-wrapper,
+html.md-app-mobile .el-table__body-wrapper,
+html.md-app-mobile .el-table .el-scrollbar__wrap,
+html.md-app-mobile .erp_inner .el-table {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+html.md-app-mobile .el-table th.el-table__cell,
+html.md-app-mobile .el-table td.el-table__cell {
+  padding: 8px 6px !important;
+  font-size: 12px !important;
+}
+
+html.md-app-mobile .el-form--inline {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: flex-start !important;
+}
+
+html.md-app-mobile .el-form--inline .el-form-item {
+  margin-right: 0 !important;
+  margin-bottom: 6px !important;
+  max-width: 100% !important;
+}
+
+html.md-app-mobile .el-form-item__content {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+html.md-app-mobile .el-dialog {
+  width: 94vw !important;
+  max-width: 94vw !important;
+  margin: 4vh auto !important;
+  border-radius: 12px !important;
+}
+
+html.md-app-mobile .el-dialog__body {
+  max-height: 72vh !important;
+  overflow-y: auto !important;
+  padding: 14px !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+html.md-app-mobile .el-drawer,
+html.md-app-mobile .el-drawer.rtl,
+html.md-app-mobile .el-drawer.ltr,
+html.md-app-mobile .abnormalDrawer,
+html.md-app-mobile .submitDrawer {
+  width: 94vw !important;
+  max-width: 94vw !important;
+}
+
+html.md-app-mobile .el-message-box {
+  width: 90vw !important;
+  max-width: 380px !important;
+  border-radius: 12px !important;
+}
+
+html.md-app-mobile .el-date-range-picker,
+html.md-app-mobile .el-date-range-picker.has-sidebar,
+html.md-app-mobile .el-picker-panel {
+  width: 96vw !important;
+  max-width: 96vw !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+html.md-app-mobile .el-date-range-picker .el-picker-panel__body {
+  min-width: 0 !important;
+  width: auto !important;
+}
+
+html.md-app-mobile .el-pagination {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  padding: 10px 0 !important;
+}
+
+html.md-app-mobile .el-tabs__nav-wrap {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+html.md-app-mobile .el-tabs__nav-scroll {
+  overflow-x: auto !important;
+}
+
+html.md-app-mobile .el-tour {
+  width: 90vw !important;
+  max-width: 340px !important;
+}
+
+html.md-app-mobile .el-notification {
+  width: 92vw !important;
+  max-width: 400px !important;
+  left: 4vw !important;
+  right: 4vw !important;
+  top: 10px !important;
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14) !important;
+}
+
+html.md-app-mobile .el-card {
+  border-radius: 10px !important;
+}
+
+html.md-app-mobile img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 保持图标/头像/图表不被畸变 */
+html.md-app-mobile .el-image img,
+html.md-app-mobile .cover img {
+  height: 100%;
+}
+
+html.md-app-mobile .el-table__empty-block {
+  width: 100% !important;
+}
+
+/* ================= 4. 跨子域轻量安全适配 ================= */
+html.md-app-mobile.md-host-subsite .pc-container,
+html.md-app-mobile.md-host-subsite .main-content,
+html.md-app-mobile.md-host-subsite .container {
+  max-width: 100vw !important;
+  overflow-x: auto !important;
+}
+
+/* 美化滚动条与点击反馈 */
+html.md-app-mobile button,
+html.md-app-mobile .el-button {
+  min-height: 34px;
+  touch-action: manipulation;
+}
+
+/* ================= 5. 项目概览页（index-wrap）实测重排 ================= */
+html.md-app-mobile.md-host-member .index-wrap {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap .index-wrap-left,
+html.md-app-mobile.md-host-member .index-wrap .index-wrap-right {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  flex: none !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap .index-wrap-right {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  margin-top: 12px !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap .index-wrap-right-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin-bottom: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap .index-title {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 10px !important;
+  height: auto !important;
+  min-height: 28px !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap .index-title .tit {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap .index-title .more {
+  flex: none !important;
+  white-space: nowrap !important;
+}
+
+/* 概览顶部项目卡：封面与信息竖排，按钮自然换行 */
+html.md-app-mobile.md-host-member .cont-pro-box,
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro-index {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro > .img,
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro > img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 240px !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+  flex: none !important;
+}
+
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro .pro {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  flex: none !important;
+}
+
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro .pro-name {
+  width: 100% !important;
+  height: auto !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro .pro-info {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px 14px !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro .pro-info .item {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+}
+
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro .pro-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .cont-pro-box .cont-pro .pro-actions .el-button {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  flex: 0 0 auto !important;
+}
+
+/* 阶段引导条：四个阶段两列换行，隐藏右侧重复的竖排阶段标签 */
+html.md-app-mobile.md-host-member .tipsGuide .tips-guide-tab {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .tipsGuide .tips-guide-tab-item-box {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+html.md-app-mobile.md-host-member .tipsGuide .tips-guide-tab-item {
+  flex: 1 1 40% !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 32px !important;
+  justify-content: center !important;
+}
+
+html.md-app-mobile.md-host-member .tipsGuide .tips-guide-tab > .tips {
+  display: none !important;
+}
+
+html.md-app-mobile.md-host-member .tipsGuide .tips_grid_box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .tipsGuide .tips_grid_item {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* 核心数据图表：双图改单列 */
+html.md-app-mobile.md-host-member .MainBox-index .data-box,
+html.md-app-mobile.md-host-member .MainBox-index .cont-pro-index-data {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .MainBox-index .chats-box {
+  grid-template-areas: none !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .MainBox-index .chats-box .chart-left::after {
+  display: none !important;
+}
+
+html.md-app-mobile.md-host-member .MainBox-index .chats-box .chart-item {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .MainBox-index .chats-box .title {
+  white-space: normal !important;
+  height: auto !important;
+  flex-wrap: wrap !important;
+}
+
+/* 订单管理 / 售后管理卡片：从两列改为上下排列 */
+html.md-app-mobile.md-host-member .index-order-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .index-order-box > .MainBox {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .index-order-box .grid {
+  width: 100% !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px 6px !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .index-order-box .order-item {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  align-items: center !important;
+}
+
+/* 概览右侧工具列：横排三卡改竖排，常用工具自动换行 */
+html.md-app-mobile.md-host-member .index-wrap .tools-box {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap .tools-box .tools-item {
+  flex: 0 0 auto !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap .address-box,
+html.md-app-mobile.md-host-member .index-wrap .index-idea-box,
+html.md-app-mobile.md-host-member .index-wrap .index-telephone {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  flex-wrap: wrap !important;
+}
+
+/* ================= 6. 解锁目标页（operate_manage/goals）实测重排 ================= */
+html.md-app-mobile.md-host-member .goal_inner .goal_order {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 10px 12px !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_order p {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  white-space: normal !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_order .el-button {
+  margin-left: auto !important;
+}
+
+/* 已选项目卡片：封面不再被压成 0 宽，信息与金额横排换行 */
+html.md-app-mobile.md-host-member .goal_inner .pro_info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .pro_info .logo {
+  width: 120px !important;
+  max-width: 120px !important;
+  height: 120px !important;
+  flex: none !important;
+  overflow: hidden !important;
+  border-radius: 8px !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .pro_info .logo .el-image,
+html.md-app-mobile.md-host-member .goal_inner .pro_info .logo .el-image img {
+  width: 120px !important;
+  height: 120px !important;
+  display: block !important;
+  object-fit: cover !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .pro_info .info {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: none !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .pro_info .info > p:first-child {
+  white-space: normal !important;
+  word-break: break-word !important;
+  height: auto !important;
+  line-height: 1.5 !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .pro_info .bottom {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px 16px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .pro_info .bottom > div {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .pro_info .bottom > div:first-child {
+  flex: 1 1 100% !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .pro_info .bottom p {
+  width: auto !important;
+  height: auto !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+/* 每个解锁目标：条件与奖励竖排；条件左栏标签与档位名不再挤成竖条 */
+html.md-app-mobile.md-host-member .goal_inner .goal_list {
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_item {
+  width: 100% !important;
+  height: auto !important;
+  margin-bottom: 12px !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_item .header {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 52px !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  padding: 8px 12px !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_item .header .right {
+  margin-left: auto !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_item .content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 12px !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_item .content .left,
+html.md-app-mobile.md-host-member .goal_inner .goal_item .content .right {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  flex: none !important;
+  padding: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .reward-list-display {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 4px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .reward-list-display .text.label {
+  width: 100% !important;
+  height: auto !important;
+  white-space: normal !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .reward-names {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  gap: 4px !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .reward-name {
+  width: 100% !important;
+  height: auto !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.5 !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_item .content .right .good_item {
+  width: 100% !important;
+  height: auto !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_item .content .right .good_item .cont {
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .goal_inner .goal_item .content .right .good_item .cont p {
+  white-space: normal !important;
+  word-break: break-word !important;
+  height: auto !important;
+}
+/* ================= 7. 订单管理页 实测重排 ================= */
+html.md-app-mobile.md-host-member .box > .content > .header .gridList {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px 6px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .header .gridList .li {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 76px !important;
+  padding: 10px 4px !important;
+  text-align: center !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .header .gridList .li:last-child:nth-child(3n + 1),
+html.md-app-mobile.md-host-member .box > .content > .header .gridList .li:last-child:nth-child(3n + 2) {
+  grid-column: span 1 !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .table > .lable {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 10px 0 !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .table > .lable > .tips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  flex: 1 1 100% !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .table > .lable > .tips .tips-pop {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 32px !important;
+  align-items: center !important;
+  white-space: normal !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .table > .lable > .el-button {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .table .search-box {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .table .search-box .tips {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .table .el-form {
+  height: auto !important;
+}
+/* ================= 8. 发货管理页（deliver）实测重排（补充 .md-deliver-split 兼容老WebView） ================= */
+html.md-app-mobile.md-host-member .box > .content:has(> .content-left),
+html.md-app-mobile.md-host-member .box > .content.md-deliver-split {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  grid-template-columns: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content:has(> .content-left) > .content-left,
+html.md-app-mobile.md-host-member .box > .content:has(> .content-left) > .content-right,
+html.md-app-mobile.md-host-member .box > .content.md-deliver-split > .content-left,
+html.md-app-mobile.md-host-member .box > .content.md-deliver-split > .content-right {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  flex: none !important;
+}
+
+html.md-app-mobile.md-host-member .content-left .total_tab {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 10px !important;
+}
+
+html.md-app-mobile.md-host-member .content-left .total_tab .tab_item {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 40px !important;
+  padding: 8px 10px !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+}
+
+html.md-app-mobile.md-host-member .content-left .erp_step,
+html.md-app-mobile.md-host-member .content-left .step1,
+html.md-app-mobile.md-host-member .content-left .step2,
+html.md-app-mobile.md-host-member .content-left .step3,
+html.md-app-mobile.md-host-member .content-left .erp_tips {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .content-left .erp_step .table,
+html.md-app-mobile.md-host-member .content-left .step1 .table,
+html.md-app-mobile.md-host-member .content-left .step2 .table,
+html.md-app-mobile.md-host-member .content-left .step3 .table,
+html.md-app-mobile.md-host-member .content-right > .table {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  height: auto !important;
+  align-items: center !important;
+}
+
+html.md-app-mobile.md-host-member .content-left .erp_step .p,
+html.md-app-mobile.md-host-member .content-left .erp_warning {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .content-right {
+  display: block !important;
+}
+
+html.md-app-mobile.md-host-member .content-right .el-tabs {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .content-right .el-tabs__content {
+  width: 100% !important;
+  height: auto !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+html.md-app-mobile.md-host-member .content-right .el-tabs__nav-wrap {
+  overflow-x: auto !important;
+}
+/* ================= 9. 项目更新 / 售后管理等列表页 ================= */
+html.md-app-mobile.md-host-member .update_inner .preList {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .update_inner .preList > .item {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  flex: none !important;
+}
+
+html.md-app-mobile.md-host-member .main-wrap > .member_inner .statistics {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .main-wrap > .member_inner .statistics > div {
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 70px !important;
+  padding: 10px 4px !important;
+  box-sizing: border-box !important;
+}
+
+html.md-app-mobile.md-host-member .main-wrap > .member_inner .statistics p {
+  white-space: normal !important;
+  word-break: keep-all !important;
+  text-align: center !important;
+}
+/* ================= 10. 结算管理页 卡片单列 ================= */
+html.md-app-mobile.md-host-member .box > .content > .grid.gridlist {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas: none !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .grid.gridlist > .tab {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .grid.gridlist .tab-btns {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  height: auto !important;
+  min-height: 40px !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .grid.gridlist .tab-header {
+  flex-wrap: wrap !important;
+  height: auto !important;
+  min-height: 40px !important;
+  gap: 6px !important;
+}
+
+html.md-app-mobile.md-host-member .box > .content > .grid.gridlist .tab-content {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* 概览-常用工具底部两个开关各占一行，窄屏允许自然换行防裁切 */
+html.md-app-mobile.md-host-member .index-wrap .tools-box + .address-box .tips-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.md-app-mobile.md-host-member .index-wrap .tools-box + .address-box .tips-group .tips-pop {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 32px !important;
+  flex: 0 0 auto !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.4 !important;
+}
+
+/* ================= 11. 客服中心全系页面深度移动端适配 ================= */
+/* 11.1 隐藏 account.modian.com 桌面顶栏与页脚 */
+html.md-app-mobile.md-page-rongim .user_center_box,
+html.md-app-mobile.md-page-rongim .page_footer,
+html.md-app-mobile.md-page-chatrecord .user_center_box,
+html.md-app-mobile.md-page-chatrecord .page_footer,
+html.md-app-mobile.md-page-cs .user_center_box,
+html.md-app-mobile.md-page-cs .page_footer {
+  display: none !important;
+}
+
+/* 11.2 RongIM 在线客服：手机单屏三视图切换（list / chat / orders） */
+html.md-app-mobile.md-page-rongim,
+html.md-app-mobile.md-page-rongim body,
+html.md-app-mobile.md-page-rongim .home {
+  width: 100% !important;
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .header,
+html.md-app-mobile.md-page-rongim .home.order .header {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 8px 12px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  border-bottom: 1px solid #eceef2 !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .header strong {
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .header strong .noReadBtn {
+  width: auto !important;
+  height: 28px !important;
+  line-height: 28px !important;
+  padding: 0 10px !important;
+  margin-left: 4px !important;
+  font-size: 12px !important;
+  border-radius: 14px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .header strong span {
+  padding: 0 !important;
+  font-size: 12px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .header .right {
+  position: static !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-left: auto !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .header .right > span {
+  margin-left: 0 !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  border-radius: 6px !important;
+}
+
+/* 自动回复设置浮层适配手机宽屏 */
+html.md-app-mobile.md-page-rongim .home .header .install-dialog {
+  position: fixed !important;
+  left: 4vw !important;
+  right: 4vw !important;
+  top: 5vh !important;
+  width: 92vw !important;
+  max-width: 92vw !important;
+  height: 82vh !important;
+  max-height: 82vh !important;
+  border-radius: 12px !important;
+  z-index: 9999 !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .header .install-dialog .keywork {
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+
+/* 列表模式隐藏顶部重复大header以留出最大会话空间 */
+html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .home > .header,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home > .header {
+  display: none !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center,
+html.md-app-mobile.md-page-rongim .home.order .center {
+  width: 100% !important;
+  max-width: 100vw !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+  height: calc(100vh - 54px) !important;
+  overflow: hidden !important;
+}
+
+html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .home .center,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center {
+  height: 100vh !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main,
+html.md-app-mobile.md-page-rongim .home.order .center .main {
+  width: 100% !important;
+  float: none !important;
+  height: 100% !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList {
+  margin-top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .top {
+  height: 48px !important;
+  flex: none !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 8px !important;
+  gap: 6px !important;
+  background: #ffffff !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .top .left,
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .top .left.second {
+  float: none !important;
+  width: 100% !important;
+  padding: 6px 2px !important;
+  border-right: none !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .top .left .search {
+  width: 100% !important;
+  height: 34px !important;
+  border-radius: 17px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .top strong {
+  float: none !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 48px !important;
+  line-height: 48px !important;
+  font-size: 15px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .opBtn {
+  top: 7px !important;
+  right: 8px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
+  z-index: 30 !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .opBtn i {
+  line-height: 34px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .opDown {
+  right: 8px !important;
+  top: 46px !important;
+  width: min(86vw, 280px) !important;
+  border-radius: 10px !important;
+}
+
+/* 三视图显隐控制 */
+html.md-app-mobile.md-page-rongim[data-md-im-pane="list"] .sessionList .top strong,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="list"] .sessionList .opBtn,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="list"] .sessionList .show .talkSession,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="list"] .home .center .orderField,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="list"] #md-im-back-btn,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="list"] #md-im-orders-btn {
+  display: none !important;
+}
+
+html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .sessionList .top .left,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .sessionList .show .friend_list,
+html.md-app-mobile.md-page-rongim[data-md-im-pane="chat"] .home .center .orderField {
+  display: none !important;
+}
+
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center .main {
+  display: none !important;
+}
+
+/* 会话列表视图 */
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show {
+  flex: 1 1 auto !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .friend_list {
+  float: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #ffffff !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .friend_list .item {
+  border-right: none !important;
+  padding: 0 14px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .friend_list .item .icon {
+  left: 14px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .friend_list .item .cont p.name,
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .friend_list .item .cont p.cont {
+  width: calc(100vw - 140px) !important;
+}
+
+/* 对话窗口视图 */
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession {
+  float: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .op_field {
+  flex: 1 1 auto !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .op_field .itemList .item {
+  padding: 0 12px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .op_field .itemList .item .other .icon {
+  margin-right: 10px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .op_field .itemList .item .self .icon {
+  margin-left: 10px !important;
+}
+
+html.md-app-mobile.md-page-rongim .cont[data-v-33d7bccc],
+html.md-app-mobile.md-page-rongim .cont.order[data-v-33d7bccc] {
+  max-width: calc(100vw - 96px) !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  border-radius: 8px !important;
+}
+
+html.md-app-mobile.md-page-rongim .cont .card .banner,
+html.md-app-mobile.md-page-rongim .cont .card .mall .mallCont {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* 输入框区域 + 手机「发送」按钮 */
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField {
+  flex: none !important;
+  height: 112px !important;
+  width: 100% !important;
+  background: #fafafa !important;
+  border-top: 1px solid #e4e7ec !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .op {
+  height: 36px !important;
+  padding: 0 12px !important;
+  overflow-x: auto !important;
+  gap: 14px !important;
+  font-size: 12px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .op > div:nth-child(n+2) {
+  padding-left: 0 !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .op i {
+  line-height: 36px !important;
+  font-size: 16px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .input {
+  height: 74px !important;
+  padding: 8px 76px 10px 12px !important;
+  position: relative !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .input textarea {
+  font-size: 14px !important;
+  background: #ffffff !important;
+  border: 1px solid #e4e7ec !important;
+  border-radius: 8px !important;
+  padding: 6px 8px !important;
+}
+
+html.md-app-mobile.md-page-rongim .home .center .main .sessionList .show .talkSession .inputField .input .remark {
+  display: none !important;
+}
+
+/* 注入的手机客服导航控件 */
+#md-im-back-btn,
+#md-im-orders-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #e4e7ec;
+  background: #f4f5f7;
+  color: #1a1a1a;
+  flex: none;
+  white-space: nowrap;
+}
+
+#md-im-orders-btn {
+  margin-right: 40px;
+  border-color: #99e7d9;
+  background: #e6f9f5;
+  color: #00a386;
+}
+
+#md-im-order-back {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #eceef2;
+  font-size: 14px;
+  font-weight: 600;
+  color: #00a386;
+}
+
+#md-im-send-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 14px;
+  width: 58px;
+  height: 36px;
+  border: none;
+  border-radius: 18px;
+  background: #00c4a1;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 买家订单面板视图 */
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center .orderField {
+  float: none !important;
+  width: 100% !important;
+  height: 100vh !important;
+  margin-top: 0 !important;
+  border: none !important;
+  background: #f4f5f7 !important;
+}
+
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center .orderField .top {
+  height: 46px !important;
+  background: #ffffff !important;
+}
+
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center .orderField .top span {
+  line-height: 46px !important;
+  font-size: 14px !important;
+}
+
+html.md-app-mobile.md-page-rongim[data-md-im-pane="orders"] .home .center .orderField .order_list {
+  height: calc(100vh - 92px) !important;
+}
+
+/* RongIM 各类弹窗（商品/众筹/历史消息/视频）限宽防出屏 */
+html.md-app-mobile.md-page-rongim .mallDialogBg .mallDialog,
+html.md-app-mobile.md-page-rongim .zhongchouDialogBg .zhongchouDialog,
+html.md-app-mobile.md-page-rongim .historyDialogBg .historyDialog {
+  width: 92vw !important;
+  max-width: 92vw !important;
+  left: 4vw !important;
+  margin-left: 0 !important;
+  top: 6vh !important;
+  bottom: 6vh !important;
+  transform: none !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+html.md-app-mobile.md-page-rongim .mallDialogBg .mallDialog > i,
+html.md-app-mobile.md-page-rongim .zhongchouDialogBg .zhongchouDialog > i,
+html.md-app-mobile.md-page-rongim .historyDialogBg .historyDialog > i {
+  right: 12px !important;
+  top: 14px !important;
+  color: #4e5969 !important;
+  z-index: 10 !important;
+}
+
+html.md-app-mobile.md-page-rongim .mallDialogBg .mallDialog .mallCont .title,
+html.md-app-mobile.md-page-rongim .mallDialogBg .mallDialog .mallCont .search,
+html.md-app-mobile.md-page-rongim .zhongchouDialogBg .zhongchouDialog .zhongchouCont .title,
+html.md-app-mobile.md-page-rongim .historyDialogBg .historyDialog .historyCont .title {
+  width: auto !important;
+  margin: 0 14px !important;
+  font-size: 16px !important;
+  height: 48px !important;
+  line-height: 48px !important;
+}
+
+html.md-app-mobile.md-page-rongim .mallDialogBg .mallDialog .mallCont .search .searchInput {
+  width: auto !important;
+  flex: 1 1 auto !important;
+}
+
+html.md-app-mobile.md-page-rongim .mallDialogBg .mallDialog .mallCont .mallData .mallColumn {
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+html.md-app-mobile.md-page-rongim .mallDialogBg .mallDialog .mallCont .mallData .mallColumn .item {
+  margin: 12px 14px 0 14px !important;
+}
+
+html.md-app-mobile.md-page-rongim .videoDialog > div.erect,
+html.md-app-mobile.md-page-rongim .videoDialog > div.horizontal {
+  width: 92vw !important;
+  height: 60vh !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* 11.3 聊天记录 / 客服子账号管理 / 智能客服 / 站内通知 */
+html.md-app-mobile.md-page-chatrecord .home .header,
+html.md-app-mobile.md-page-chatrecord .home .userTips,
+html.md-app-mobile.md-page-chatrecord .home .center,
+html.md-app-mobile.md-page-chatrecord .home .center .main,
+html.md-app-mobile.md-page-cs .home .breadCrumb,
+html.md-app-mobile.md-page-cs .home .header,
+html.md-app-mobile.md-page-cs .home .main,
+html.md-app-mobile.md-page-cs .home .main .left,
+html.md-app-mobile.md-page-cs .home .main .right,
+html.md-app-mobile.md-page-cs .home .main .left .wrapper,
+html.md-app-mobile.md-page-cs .home .main .left .tips,
+html.md-app-mobile.md-page-cs .home .main .right .model,
+html.md-app-mobile.md-page-cs .home .main .right .model .cont,
+html.md-app-mobile.md-page-cs .home .main .right .model .cont .show_list {
+  width: 100% !important;
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  height: auto !important;
+  float: none !important;
+  box-sizing: border-box !important;
+}
+
+html.md-app-mobile.md-page-chatrecord .home .center .main .sessionList,
+html.md-app-mobile.md-page-chatrecord .home .center .main .sessionList .show {
+  height: auto !important;
+  min-height: 400px !important;
+  overflow-x: auto !important;
+}
+
+html.md-app-mobile.md-page-cs .home .main {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 12px !important;
+  gap: 12px !important;
+}
+
+html.md-app-mobile.md-page-cs .table_wrap {
+  width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+html.md-app-mobile.md-page-cs .bg .dialog_wrap,
+html.md-app-mobile.md-page-chatrecord .bg .dialog_wrap {
+  width: 92vw !important;
+  max-width: 400px !important;
+}
+
+html.md-app-mobile.md-page-cs .bg .dialog_wrap .dialog_box h2,
+html.md-app-mobile.md-page-cs .bg .dialog_wrap .dialog_box .dialog_cont .label .textarea,
+html.md-app-mobile.md-page-chatrecord .bg .dialog_wrap .dialog_box h2,
+html.md-app-mobile.md-page-chatrecord .bg .dialog_wrap .dialog_box .dialog_cont .label .textarea {
+  width: 100% !important;
+}
+
+html.md-app-mobile.md-page-msglist body {
+  overflow-x: auto !important;
+  width: 100% !important;
+}
+
+html.md-app-mobile.md-page-msglist .message-wrap,
+html.md-app-mobile.md-page-msglist .content,
+html.md-app-mobile.md-page-msglist .main {
+  width: 100% !important;
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  padding: 10px !important;
+}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle ambient drop glow beneath pedestal (well inside 66dp safe circle) -->
+    <path
+        android:pathData="M54,77.5 m-18,0 a18,3 0 1,0 36,0 a18,3 0 1,0 -36,0"
+        android:fillColor="#48000000" />
+
+    <!-- Sleek jade-emerald merchant cradle / open ledger wings -->
+    <path
+        android:pathData="M31,61.5 C36.5,61.8 43.2,65.8 54,70.2 C64.8,65.8 71.5,61.8 77,61.5 C78.6,61.4 79.4,63.0 78.3,64.4 C72.6,71.4 64.4,75.8 54,77.6 C43.6,75.8 35.4,71.4 29.7,64.4 C28.6,63.0 29.4,61.4 31,61.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="30"
+                android:startY="62"
+                android:endX="78"
+                android:endY="77">
+                <item android:offset="0.0" android:color="#39F3CF" />
+                <item android:offset="0.52" android:color="#00CFA8" />
+                <item android:offset="1.0" android:color="#009B80" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft top rim highlight on jade cradle -->
+    <path
+        android:pathData="M32.5,63.0 C38.5,63.7 45.2,67.2 54,71.1 C62.8,67.2 69.5,63.7 75.5,63.0"
+        android:fillColor="#00000000"
+        android:strokeColor="#80FFFFFF"
+        android:strokeWidth="0.9"
+        android:strokeLineCap="round" />
+
+    <!-- Iconic modern 5-point Maple Leaf (听枫) - smooth balanced silhouette -->
+    <path
+        android:pathData="M54,27 C55.6,31.2 57.6,35.8 59.5,39.2 C63.2,37.8 68.0,36.2 72.5,35.5 C70.8,39.8 68.4,43.8 66.2,46.6 C70.2,47.4 74.0,48.6 77.2,50.5 C72.8,53.6 67.6,56.0 62.6,57.4 C62.8,59.2 63.0,60.8 63.0,61.6 C59.6,61.6 57.4,61.8 55.2,62.3 L55.2,67.8 C55.2,68.5 52.8,68.5 52.8,67.8 L52.8,62.3 C50.6,61.8 48.4,61.6 45.0,61.6 C45.0,60.8 45.2,59.2 45.4,57.4 C40.4,56.0 35.2,53.6 30.8,50.5 C34.0,48.6 37.8,47.4 41.8,46.6 C39.6,43.8 37.2,39.8 35.5,35.5 C40.0,36.2 44.8,37.8 48.5,39.2 C50.4,35.8 52.4,31.2 54,27 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="27"
+                android:endX="54"
+                android:endY="68">
+                <item android:offset="0.0" android:color="#FFEB99" />
+                <item android:offset="0.42" android:color="#FF9E2C" />
+                <item android:offset="0.86" android:color="#EA4335" />
+                <item android:offset="1.0" android:color="#C62828" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle right-half shadow facet for 3D origami depth -->
+    <path
+        android:pathData="M54,27 C55.6,31.2 57.6,35.8 59.5,39.2 C63.2,37.8 68.0,36.2 72.5,35.5 C70.8,39.8 68.4,43.8 66.2,46.6 C70.2,47.4 74.0,48.6 77.2,50.5 C72.8,53.6 67.6,56.0 62.6,57.4 C62.8,59.2 63.0,60.8 63.0,61.6 C59.6,61.6 57.4,61.8 55.2,62.3 L55.2,67.8 C55.2,68.2 54.6,68.4 54,68.4 Z"
+        android:fillColor="#247A1C1C" />
+
+    <!-- Fine warm-gold veins -->
+    <path
+        android:pathData="M54,62.0 L54,34.5 M54,53.2 L40.6,40.4 M54,53.2 L67.4,40.4 M54,56.6 L37.6,51.2 M54,56.6 L70.4,51.2"
+        android:fillColor="#00000000"
+        android:strokeColor="#CCFFF5CC"
+        android:strokeWidth="1.25"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Tiny bright spark accent at leaf crown -->
+    <path
+        android:pathData="M54,32.5 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0"
+        android:fillColor="#E6FFFBEB" />
+</vector>

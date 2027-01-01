@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">摩点·听枫商家版</string>
+    <string name="login_title">登录摩点商家账号</string>
+    <string name="back_to_backend">返回后台</string>
+    <string name="select_project_hint">点击选择项目</string>
+    <string name="tab_overview">概览</string>
+    <string name="tab_order">订单</string>
+    <string name="tab_fulfill">履约</string>
+    <string name="tab_operate">运营</string>
+    <string name="tab_service">客服</string>
+    <string name="tab_workspace">工作台</string>
+    <string name="mode_mobile">适配</string>
+    <string name="mode_desktop">PC</string>
+    <string name="workspace_title">全部功能工作台</string>
+    <string name="error_title">页面加载失败</string>
+    <string name="error_retry">重新加载</string>
+    <string name="error_open_home">回到首页</string>
+    <string name="exit_confirm">再按一次退出摩点·听枫商家版</string>
+    <string name="downloads_title">导出与下载文件</string>
+    <string name="downloads_empty">暂无下载记录，在订单管理等页面导出Excel后将自动保存在这里。</string>
+    <string name="picker_title">切换管理项目</string>
+    <string name="picker_empty">尚未同步到项目列表，请先登录或点击下方刷新。</string>
+    <string name="picker_refresh">刷新列表</string>
+    <string name="accounts_title">多账号管理与切换</string>
+    <string name="accounts_empty">登录后将自动保存当前账号会话，也可提前预存多个账号方便一键切换。</string>
+</resources>
