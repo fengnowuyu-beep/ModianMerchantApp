@@ -244,7 +244,7 @@
 
   // ================= 3. 全局应用状态 Store =================
   var Store = {
-    appInfo: { versionName: '2.0.0', versionCode: 7 },
+    appInfo: { versionName: '0.0.8', versionCode: 8 },
     loggedIn: false,
     apiReady: false,
     user: { user_id: '', nickname: '', avatar: '' },

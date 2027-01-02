@@ -218,8 +218,8 @@
     stage.classList.remove('flush');
     stage.innerHTML =
       '<div class="card card-hero" style="padding:22px 18px;">' +
-        '<div style="font-size:21px;font-weight:900;letter-spacing:-0.3px;">摩点·听枫商家版 v2</div>' +
-        '<div style="font-size:13px;opacity:0.92;margin-top:6px;line-height:1.6;">全新重绘移动端商管界面，原版网页退居本地后台引擎。账号Cookie与密码100%留在本机AES-GCM加密保险库。</div>' +
+        '<div style="font-size:21px;font-weight:900;letter-spacing:-0.3px;">摩点·听枫商家版</div>' +
+        '<div style="font-size:13px;opacity:0.92;margin-top:6px;line-height:1.6;">专为手机整理的摩点商家后台小工具。不收集、不上传任何账号资料，凭据全部留在本机加密保存。</div>' +
         '<div class="btn-row" style="margin-top:16px;">' +
           '<button class="btn" style="background:#fff;color:var(--brand-dark);flex:1;" id="wel-login">安全登录摩点账号</button>' +
           '<button class="btn" style="background:rgba(255,255,255,0.22);color:#fff;" id="wel-acc">多账号切换</button>' +

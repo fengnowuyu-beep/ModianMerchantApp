@@ -1,109 +1,72 @@
 <p align="center">
-  <img src="docs/logo.png" width="108" alt="摩点·听枫商家版 Logo" />
+  <img src="docs/logo.png" width="96" alt="摩点·听枫商家版 Logo" />
 </p>
 
-# 摩点·听枫商家版 v2.0（ModianMerchantApp）
+# 摩点·听枫商家版
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-00C4A1.svg)
-![Platform: Android](https://img.shields.io/badge/Platform-Android%207.0%2B%20(API%2024--34)-2563EB.svg)
-![Version: v2.0.0](https://img.shields.io/badge/Version-v2.0.0-00C4A1.svg)
+![Platform: Android](https://img.shields.io/badge/Platform-Android%207.0%2B-2563EB.svg)
+![Version: v0.0.8](https://img.shields.io/badge/Version-v0.0.8-00C4A1.svg)
 
-面向摩点创作者/商家的**非官方第三方安卓移动商管客户端**。v2.0完成彻底的**双WebView前后端分离重构**：
-- **前台全新重绘UI（`UiWebView`）**：彻底抛弃“在PC网页上打CSS补丁”的旧模式，按真正的手机App体验从零重绘清新浅色现代商管界面，覆盖全部38个后台模块；
-- **后台本地隐藏引擎（`EnginePoolManager`）**：摩点官方原版网页退居手机本地后台运行，负责维持登录态Cookie、合法执行官方页面内置读写接口、保持融云客服（`RongIM`）实时长连接；**零外部中转服务器、零私有签名代码复制、账号凭据100%留在本机**；
-- **全量读写闭环+原版安全舱兜底**：支持用户主动触发的全部读/写操作（订单查询与导出、单笔与Excel批量发货、售后审批、工单回复、移动端图文富文本发更新、客服实时文字/图片/卡片收发、问答/解锁目标/任务金币/投票/活动报名等）；遇到登录滑块验证或极端情况可一键切出原版安全舱应急。
+一个自己折腾出来的**非官方摩点商家后台安卓小工具**。
 
-> [!IMPORTANT]
-> **非官方与商标免责声明（Unofficial Disclaimer）**
+平时出门在外拿手机管众筹项目挺折磨的——手机浏览器直接开摩点PC后台，字挤成一团、表格划不动、回个客服消息连发送键都按不到、换个账号还得重新输半天密码。趁着有空，就借助AI辅助把常用和不常用的后台页面重新整理成了适合手机单手操作的界面，顺手开源放出来，有同样痛点的创作者可以自取。
+
+> [!WARNING]
+> **安全与免责说明（用之前请一定看完）**
 >
-> - 本项目为独立的开源第三方创作者辅助工具，**与摩点官方（北京摩点会想科技有限公司）无任何隶属、授权、背书或合作关系**。
-> - **「摩点」名称及相关商标、平台界面与服务内容权利均归其原权利人所有。**
-> - 本软件不包含、不复制、不分发摩点任何私有前端源码或接口签名算法；所有业务请求均在用户本机后台隐藏WebView加载的官方网页运行时内合法触发。
-> - 本项目按`MIT License`以「现状（AS IS）」开源提供。**支持用户主动点击触发的完整读/写操作，但绝不会背着用户自动提交、修改或删除后台任何数据。**
+> 1. **AI辅助制作**：本项目是在AI辅助下完成开发与重构的，目前仍在早期打磨阶段（`0.0.x`版本），难免会有个别页面字段或交互小瑕疵，遇到问题欢迎提Issue反馈。
+> 2. **零收集、零上传**：本项目是纯本地安卓客户端，**不收集、也不向任何第三方服务器上传你的账号、密码、Cookie、项目或订单资料**。所有登录态和多账号预存信息都只留在你自己手机本地（通过Android Keystore做本地加密）。
+> 3. **认准唯一来源，谨防盗号**：**千万不要相信和安装任何非本仓库（`fengnowuyu-beep/ModianMerchantApp`）下载或别人二次打包的文件！** 涉及商家账号、订单和财务，请务必从本仓库[Releases](https://github.com/fengnowuyu-beep/ModianMerchantApp/releases)下载，或者直接拉源码自己编，保护好自己的账号和密码。
+> 4. **非官方工具**：本项目与摩点官方（北京摩点会想科技有限公司）无任何关联、授权或合作关系，「摩点」名称及相关权益归其原权利人所有。代码里不包含也不复制摩点任何私有算法，只是在本地容器里复用你登录后官方页面原本的能力。支持由你主动点击触发的读写操作，但绝不会背着你自动改后台数据。
 
 ---
 
-## 一、v2.0 核心架构亮点
+## 现在大概能干什么
 
-1. **三层彻底解耦架构**（详见[docs/V2_ARCHITECTURE_AND_API_CONTRACT.md](docs/V2_ARCHITECTURE_AND_API_CONTRACT.md)）
-   - **前台全新UI层（`assets/ui/`）**：通过虚拟同源`https://ui.modianmerchant.local/`加载本地独立移动端前端，采用清新薄荷青绿浅色卡片设计系统，支持原生级底部6Tab、项目切换抽屉、轻量SVG趋势折线图、移动端图文富文本编辑器与三层客服聊天室。
-   - **Android原生中枢层（Java）**：双向异步RPC消息总线、多账号Android Keystore AES-GCM加密保险库、MediaStore大文件与CSV/Excel导出分享、原生相册/文件上传、GitHub Release应用内更新与原版安全舱调度。
-   - **后台隐藏引擎池（`member` / `im` / `subsite`）**：主业务引擎常驻、客服引擎独立保活不断线、子站引擎按需加载；通过Webpack运行时特征自动发现绑定官方页面API，天然抗前端发版Hash变化。
-
-2. **全量38个后台模块全读写覆盖**
-   - **项目核心**：项目概览（进度环/快捷入口/售后电话修改）、数据分析（SVG趋势图）、解锁目标（增改）、常见问题（增删改）、编辑/发起项目、前台主页。
-   - **订单与履约**：订单管理（筛选/搜索/详情复制/导出）、发货管理（单笔填单/Excel批量上传）、ERP发货（SKU映射读写）、售后管理（同意/驳回审批）、工单管理（异常回复）、结算管理与费率、客户分组。
-   - **内容与运营**：项目更新（已发布/草稿/待发布管理）、创建更新（移动端图文富文本编辑器+选图插入+草稿/定时/发布）、宣传与达人推广链接、抽奖与种草、投票问卷、商品管理、任务中心（一键领金币）、推广记录与服务、活动报名。
-   - **在线客服与财务子站**：在线客服（独立保活三层手机聊天室：会话列表/气泡消息与发图发卡片/买家订单）、聊天记录、智能客服、客服管理、站内通知、收款账户、发票管理、涉税信息报送、开店证明、补充协议、我的小店、公共文档下载、实名认证、运营指南与平台规则。
-
-3. **多账号加密保险库与原版安全舱**
-   - 已登录账号自动捕获多域Cookie快照实现**免密秒切**；支持预存备注/手机号/密码在登录安全舱自动预填；全部敏感字段经**Android Keystore `AES/GCM/NoPadding`本机加密**。
-   - 顶栏右上角常驻「**原版**」安全舱入口：登录验证码自动唤起并在登录成功后自动收起切回新版；任何页面需要复杂原版操作时均可一键切出应急。
+- **手机端独立重绘界面**：不再是拿PC网页硬改样式，而是专门按手机习惯画了一套清爽的浅色界面，原版网页退到后台干活。
+- **底部6个常用分区**：`概览`、`订单`、`履约`、`运营`、`客服`、`工作台`，左上角随时切项目，带状态颜色区分和搜索。
+- **常用操作基本都能直接在手机上做**：
+  - 看项目筹款进度、改售后联系电话、看每日数据趋势图；
+  - 查订单、搜单号/手机号/收货人、看收货地址并一键复制、导出CSV/Excel；
+  - 单笔填单发货、上传Excel批量发货、ERP SKU映射、处理售后同意/驳回、回复工单、查看结算单与打款凭证；
+  - 看已发布/草稿/定时更新列表（点开直接看完整图文正文），也能直接在手机上写图文更新、存草稿或发布；
+  - 独立保活的在线客服手机聊天室（会话列表、气泡收发、快捷回复、发图、发项目卡片、看买家订单）；
+  - 常见问题增删改、宣传与达人链接、解锁目标、抽奖种草、投票、任务领金币、发票、涉税明细、开店证明PDF一键下载等。
+- **多账号本机加密切换**：登录过的账号会自动记下本地会话快照，下次切号不用反复输密码；也可以预先存好备注、手机号和密码，到登录页一键填入。
+- **右上角随时切「原版」兜底**：遇到登录滑块/验证码会自动切到原版页面让你验证，完事自动回新版；平时如果哪个页面官方改版了或者你想做复杂编辑，点右上角「原版」按钮就能立刻切出去应急，不会耽误事。
 
 ---
 
-## 二、目录结构
+## 怎么安装
 
-```text
-ModianMerchantApp/
-├── AndroidManifest.xml
-├── build.ps1                                   # 零Gradle一键编译、对齐、签名与验签脚本
-├── docs/
-│   ├── logo.png
-│   └── V2_ARCHITECTURE_AND_API_CONTRACT.md     # v2.0 双WebView架构蓝图与全站接口契约
-├── assets/
-│   ├── engine_runtime.js                       # 后台隐藏引擎统一运行时（API自发现+RPC+RongIM+子站桥接）
-│   ├── ui/                                     # 全新重绘清新浅色移动端前端（零外部CDN依赖）
-│   │   ├── index.html
-│   │   ├── styles.css
-│   │   ├── core.js                             # 双向RPC总线、权限矩阵、SVG图表、原生弹窗组件
-│   │   ├── pages_core.js                       # 概览/订单/发货/ERP/售后/工单/结算/分析/更新编辑器/问答/链接
-│   │   ├── pages_service.js                    # 在线客服三层聊天室/站内通知/通用跨域子站读写引擎
-│   │   ├── pages_operate.js                    # 运营工具/财务账户/项目发起/长尾子站全量模块
-│   │   └── app.js                              # 6Tab主壳、工作台、登录欢迎页、返回键路由栈
-│   ├── modian_bridge.js                        # 原版安全舱应急辅助脚本
-│   └── modian_mobile.css                       # 原版安全舱应急样式表
-├── src/com/maplewhisper/modianmerchant/
-│   ├── MainActivity.java                       # v2.0 双WebView总控与原生能力中枢
-│   ├── EnginePoolManager.java                  # 后台隐藏三引擎池与安全舱调度器
-│   ├── UiWebViewManager.java                   # 前台虚拟同源本地UI容器
-│   ├── AccountVaultManager.java                # 多账号Keystore AES-GCM加密保险库
-│   ├── AppUpdateChecker.java                   # GitHub Release检测、下载与覆盖安装
-│   ├── ApkInstallProvider.java                 # 只读更新APK安装通道
-│   ├── DownloadStoreHelper.java                # MediaStore导出下载与打开/分享管理
-│   ├── ModianRoutes.java                       # 全站路由目录、状态码与权限矩阵
-│   ├── ProjectModel.java
-│   ├── AssetUtils.java
-│   └── ImageLoader.java
-└── tests/
-    ├── test_v2_engine_and_ui.mjs               # v2.0 引擎运行时与全新UI自动化测试
-    ├── test_bridge.mjs                         # 安全舱兼容脚本测试
-    └── RouteAndModelTest.java                  # JDK核心路由/账号/更新单元测试
-```
+1. 直接去本仓库的[Releases页面](https://github.com/fengnowuyu-beep/ModianMerchantApp/releases)下载最新的`ModianMerchant-v0.0.x.apk`安装（要求Android7.0及以上，安装包不到300KB）。
+2. 装好之后，后面可以在App里的**工作台 → 检查版本更新**直接检测本仓库新版并覆盖升级。
+3. 不放心成品包的话，下面几行命令就能自己从源码编出来。
 
 ---
 
-## 三、从源码构建与运行测试
+## 自己从源码编译
 
-仅需**JDK17+**、**Android SDK（API35、`build-tools 35.0.0`）**、**Python3**与**Node.js**：
+这项目没上笨重的Gradle，本机只要有**JDK17+**、**Android SDK（API35、`build-tools 35.0.0`）**和**Python3**，十几秒就能出包：
 
 ```powershell
-# 1. 一键编译、对齐、签名与验签
+# 一键编译、对齐、签名（没配正式密钥会自动在本地生成一个测试密钥，不进Git）
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
-# 2. 运行 v2.0 引擎与全新前端自动化测试
+# 跑一遍自动化测试
 node .\tests\test_v2_engine_and_ui.mjs
-
-# 3. 运行原版安全舱脚本测试
 node .\tests\test_bridge.mjs
-
-# 4. 运行 Java 核心单元测试
-javac -encoding UTF-8 -cp "build\classes;$env:ANDROID_SDK_ROOT\platforms\android-35\android.jar" -d build\test-classes tests\RouteAndModelTest.java
-java -cp "build\classes;build\test-classes;$env:ANDROID_SDK_ROOT\platforms\android-35\android.jar" RouteAndModelTest
 ```
+
+目录结构也挺简单：
+- `assets/ui/`：前台手机端界面（纯本地HTML/CSS/JS）
+- `assets/engine_runtime.js`：后台隐藏网页引擎的通信和接口桥接脚本
+- `src/com/maplewhisper/modianmerchant/`：Android原生外壳（双WebView调度、多账号加密保险库、导出下载、应用内更新）
+- `docs/V2_ARCHITECTURE_AND_API_CONTRACT.md`：整理好的架构思路和接口笔记
 
 ---
 
-## 四、开源协议
+## 开源协议
 
-本项目基于[MIT License](LICENSE)开源。
+[MIT License](LICENSE)，随便看随便改。

@@ -296,8 +296,8 @@ public class MainActivity extends Activity implements
             switch (action) {
                 case "getAppInfo": {
                     JSONObject info = new JSONObject();
-                    String ver = "2.0.0";
-                    int code = 7;
+                    String ver = "0.0.8";
+                    int code = 8;
                     try {
                         android.content.pm.PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
                         ver = pi.versionName;
