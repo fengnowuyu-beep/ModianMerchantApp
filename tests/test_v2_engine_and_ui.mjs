@@ -36,11 +36,14 @@ function makeMockDom(initialUrl = 'https://member.modian.com/project_manage/inde
     state: {
       user: { user_id: '90001', userDetail: { username: '听枫馆', icon: 'https://p6.moimg.net/u.png' } },
       project: {
-        proList: [
-          { id: 162211, name: '南极大地', status_code: 0, status: '众筹中', logo: 'https://p6.moimg.net/a.jpg', backer_money: 88000, install_money: 50000, backer_count: 320 },
-          { id: 150613, name: '喵影奇谋', status_code: 3, status: '众筹成功', logo: 'https://p6.moimg.net/b.jpg' },
+        firstProList: [
+          { id: 155590, name: '2077原作，夜之城巨献！赛博朋克红TRPG', status_code: 3, status: '众筹成功', logo: '//p6.moimg.net/cp1.jpg' },
         ],
-        proInfo: { id: 162211, info: { id: 162211, name: '南极大地', status_code: 0 } },
+        proList: [
+          { id: 155590, temp_id: 0, name: '2077原作，夜之城巨献！赛博朋克红TRPG', status_code: 3, status: '众筹成功', logo: 'http://p6.moimg.net/cp2.jpg' },
+          { id: 150613, temp_id: '0', name: '喵影奇谋', status_code: 3, status: '众筹成功', logo: 'https://p6.moimg.net/b.jpg' },
+        ],
+        proInfo: { id: 155590, info: { id: 155590, temp_id: 0, name: '2077原作，夜之城巨献！赛博朋克红TRPG', status_code: 3 } },
       },
       message: { messageNum: 3 },
       im: { unReadCount: 5 },
@@ -163,7 +166,9 @@ async function run() {
     assert.equal(data.loggedIn, true);
     assert.equal(data.apiReady, true);
     assert.equal(data.user.nickname, '听枫馆');
-    assert.equal(data.projects.length, 2);
+    assert.equal(data.projects.length, 2, '重复项目 155590 (temp_id空 vs temp_id=0) 必须去重为 1 条');
+    assert.equal(data.projects[0].temp_id, '', 'temp_id=0 必须归空');
+    assert.ok(data.projects[0].cover.startsWith('https://'), '封面协议自动升级为 https');
     assert.equal(data.unreadIm, 5);
   });
 
@@ -271,6 +276,22 @@ async function run() {
     assert.equal(MD.isMenuAllowed(donePro, 'deliver'), true);
     const svg = MD.renderLineChart([{ label: '01-01', value: 100 }, { label: '01-02', value: 350 }]);
     assert.ok(svg.includes('<svg') && svg.includes('<polyline'), 'SVG 趋势图正常渲染');
+
+    // 验证前端二次去重与精确契约关键字
+    const deduped = MD.dedupeProjects([
+      { id: '155590', temp_id: '', name: '赛博朋克红' },
+      { id: '155590', temp_id: '0', name: '赛博朋克红' },
+      { id: '150613', temp_id: '0', name: '喵影奇谋' },
+    ]);
+    assert.equal(deduped.length, 2, '前端 dedupeProjects 彻底消除重复项');
+    assert.ok(uiCodeMap['pages_core.js'].includes('var listType = 3'), '更新页默认展示 list_type=3 (已发布)');
+    assert.ok(uiCodeMap['pages_core.js'].includes('getCpUpdateDetail'), '更新页支持点击调用 getCpUpdateDetail 查看图文正文');
+    assert.ok(uiCodeMap['pages_core.js'].includes('getOrderDeliver_info'), '订单详情调用官方 getOrderDeliver_info');
+    assert.ok(uiCodeMap['pages_core.js'].includes("key: '202'"), '订单状态筛选对齐官方 202 待发货枚举');
+    assert.ok(uiCodeMap['pages_core.js'].includes('o.riqi'), '数据分析对齐官方 riqi/all_money 平行数组');
+    assert.ok(uiCodeMap['pages_core.js'].includes('project_id: pid'), '常见问题对齐官方 project_id 字段');
+    assert.ok(uiCodeMap['pages_operate.js'].includes('mdTicket_manager'), '发票列表对齐官方 mdTicket_manager');
+    assert.ok(uiCodeMap['pages_operate.js'].includes('downloadShopCertificate'), '开店证明支持官方PDF直下');
   });
 
   await test('全新前端：RPC 总线双向回调与错误处理闭环', async () => {
@@ -294,6 +315,114 @@ async function run() {
     assert.equal(res.data.ok, 42);
     assert.equal(calls[0].engine, 'member');
     assert.equal(calls[0].action, 'api.call');
+  });
+
+  await test('端到端页面渲染回归：概览/订单/更新详情/数据分析/任务/发票/涉税/开店证明全链路无异常', async () => {
+    const apiLog = [];
+    function mockNode() {
+      const n = {
+        innerHTML: '',
+        textContent: '',
+        value: '',
+        style: {},
+        isConnected: true,
+        classList: { toggle: () => {}, add: () => {}, remove: () => {} },
+        children: [],
+        attrs: {},
+        setAttribute(k, v) { this.attrs[k] = v; },
+        getAttribute(k) { return this.attrs[k] || ''; },
+        addEventListener: () => {},
+        remove: () => {},
+        appendChild: () => {},
+        querySelector: () => mockNode(),
+        querySelectorAll: () => [],
+      };
+      return n;
+    }
+
+    const uiSandbox = {
+      document: {
+        readyState: 'loading',
+        getElementById: () => mockNode(),
+        querySelector: () => mockNode(),
+        querySelectorAll: () => [],
+        createElement: () => mockNode(),
+        addEventListener: () => {},
+        body: mockNode(),
+      },
+      localStorage: { getItem: () => '', setItem: () => {} },
+      AppHost: {
+        notifyUiReady: () => {},
+        invokeNative: (reqId, action) => {
+          setTimeout(() => uiSandbox.__uiReceiveRpc(reqId, true, JSON.stringify({ ok: true }), ''), 5);
+        },
+        invokeEngine: (reqId, engine, action, payloadJson) => {
+          const p = JSON.parse(payloadJson || '{}');
+          const respond = (data) => setTimeout(() => uiSandbox.__uiReceiveRpc(reqId, true, JSON.stringify(data), ''), 5);
+          if (action === 'api.call') {
+            apiLog.push({ method: p.method, params: p.params });
+            if (p.method === 'getCpUpdateList') {
+              respond({ status: 0, data: [{ id: '901', title: '骰子正在陆续发出', release_time: '2027-01-02 21:58:21', logo: '//p6.moimg.net/u.jpg' }] });
+            } else if (p.method === 'getCpUpdateDetail') {
+              respond({ status: 0, data: { id: '901', title: '骰子正在陆续发出', result_view: 0, content: '<p>完整图文正文</p>' } });
+            } else if (p.method === 'getAjaxDataAnalysis') {
+              respond({ status: 0, data: { riqi: ['11-01', '11-02'], all_money: [1000, 2000], net_money: [980, 1950], refund_money: [20, 50], all_order: [10, 20], independent: [9, 18], md_plan: [{ name: '来自摩点首页', value: 20 }] } });
+            } else if (p.method === 'getOrderManager') {
+              respond({ status: 0, data: { total: 1, list: [{ order_id: 'MD001', order_status_name: '待发货', pay_money: 198, reward_title: '典藏版' }] } });
+            } else if (p.method === 'getQuestionList') {
+              respond({ status: 0, data: { list: [{ id: 1, question: '何时发货', reply: '1月中旬' }] } });
+            } else if (p.method === 'mdTicket_manager') {
+              respond({ status: 0, data: { list: [{ ticket_no: 'TK1', title: '听枫馆', money: 1000 }] } });
+            } else if (p.method === 'getTaxSubjects') {
+              respond({ status: 0, data: [{ subject_id: 'S1', subject_type: 'company', subject_name: '听枫馆' }] });
+            } else if (p.method === 'getTaxIncomes') {
+              respond({ status: 0, data: { list: [{ month: '2027-01', income: 5000 }] } });
+            } else {
+              respond({ status: 0, data: { list: [] } });
+            }
+          } else if (action === 'api.batch') {
+            const results = (p.calls || []).map((c) => {
+              apiLog.push({ method: c.method, params: c.params });
+              if (c.method === 'getTaskList') return { key: c.key, ok: true, data: { status: 0, data: { week_task_list: [{ task_id: 1, task_name: '发更新', prize: 100 }] } } };
+              if (c.method === 'getOrderStatistics') return { key: c.key, ok: true, data: { status: 0, data: { total: 956, await_deliver: 120, partial_deliver: 8 } } };
+              if (c.method === 'getCpAdminProjectInfo') return { key: c.key, ok: true, data: { status: 0, data: { title: '喵影奇谋', backer_money: 215800, goal: 30000 } } };
+              return { key: c.key, ok: true, data: { status: 0, data: {} } };
+            });
+            respond(results);
+          } else {
+            respond({ ready: true, friends: [], messages: [], orders: [] });
+          }
+        },
+      },
+      setTimeout, clearTimeout, console, Promise, Date, Math, JSON, Object, Array, Number, String, Boolean, Error, RegExp,
+    };
+    uiSandbox.window = uiSandbox;
+    uiSandbox.globalThis = uiSandbox;
+    for (const f of uiFiles) vm.runInNewContext(uiCodeMap[f], uiSandbox, { filename: f });
+
+    const MD = uiSandbox.MD;
+    MD.Store.loggedIn = true;
+    MD.Store.currentProject = { id: '150613', temp_id: '', name: '喵影奇谋', status_code: 3, status_text: '众筹成功' };
+    MD.Store.projects = [MD.Store.currentProject];
+
+    const pagesToRender = ['overview', 'order', 'update_list', 'analysis', 'question', 'task', 'invoice', 'tax', 'shop_cert', 'workspace'];
+    const hosts = {};
+    for (const pg of pagesToRender) {
+      hosts[pg] = mockNode();
+      MD.Pages[pg](hosts[pg], {});
+    }
+    await new Promise((r) => setTimeout(r, 80));
+
+    // 校验关键页面发起的官方接口与精确入参
+    const updCall = apiLog.find((c) => c.method === 'getCpUpdateList');
+    assert.ok(updCall && updCall.params.list_type === 3, '更新页默认必须请求 list_type=3 (已发布)');
+    const qaCall = apiLog.find((c) => c.method === 'getQuestionList');
+    assert.ok(qaCall && qaCall.params.project_id === '150613', '常见问题必须传 project_id');
+    assert.ok(hosts.overview.innerHTML.includes('215,800'), '概览页正确渲染已筹金额');
+    assert.ok(hosts.overview.innerHTML.includes('956'), '概览页正确渲染订单总数');
+    assert.ok(hosts.analysis.innerHTML.includes('<svg') && hosts.analysis.innerHTML.includes('摩点首页'), '数据分析页正确渲染SVG趋势图和渠道来源');
+    assert.ok(hosts.task.innerHTML.includes('发更新'), '任务中心正确展开 week_task_list');
+    assert.ok(hosts.shop_cert.innerHTML.includes('下载开店证明 PDF'), '开店证明提供官方PDF直下按钮');
   });
 
   console.log(`\n=== ALL V2 ENGINE & UI TESTS PASSED (${passed}/${passed}) ===`);

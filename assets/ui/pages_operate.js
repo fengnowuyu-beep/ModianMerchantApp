@@ -174,31 +174,61 @@
     load();
   };
 
-  // ================= 5. 任务中心与商家金币（一键领金币写操作） =================
+  // ================= 5. 任务中心与商家金币（完整解析 week/goal/newbie 三组官方任务+活动任务） =================
   MD.Pages.task = function (el) {
     el.innerHTML = H().skeletonHtml(2);
+    function flattenTaskGroups(data) {
+      if (!data || typeof data !== 'object') return [];
+      var groups = [
+        { label: '每周任务', arr: data.week_task_list },
+        { label: '阶段目标任务', arr: data.goal_task_list },
+        { label: '新手成长任务', arr: data.newbie_task_list },
+      ];
+      var out = [];
+      groups.forEach(function (g) {
+        if (!Array.isArray(g.arr)) return;
+        g.arr.forEach(function (item) {
+          if (item && Array.isArray(item.task_list)) {
+            item.task_list.forEach(function (sub) {
+              out.push(Object.assign({ __group: item.task_name || g.label }, sub));
+            });
+          } else if (item) {
+            out.push(Object.assign({ __group: g.label }, item));
+          }
+        });
+      });
+      if (out.length === 0) return H().extractList(data);
+      return out;
+    }
+
     function load() {
       MD.apiBatch([
         { key: 'bal', method: 'getCoinBlance', params: {} },
-        { key: 'tasks', method: 'getTaskList', params: { pro_id: MD.getProId() } },
+        { key: 'tasks', method: 'getTaskList', params: {} },
+        { key: 'act', method: 'getActivityTaskList', params: {} },
       ]).then(function (res) {
         var map = {};
         (res || []).forEach(function (r) { map[r.key] = r; });
         var bal = (map.bal && map.bal.ok && map.bal.data && (map.bal.data.data || map.bal.data)) || {};
-        var tasks = H().extractList(map.tasks && map.tasks.ok && map.tasks.data && (map.tasks.data.data || map.tasks.data));
+        var tData = (map.tasks && map.tasks.ok && map.tasks.data && (map.tasks.data.data || map.tasks.data)) || {};
+        var tasks = flattenTaskGroups(tData);
+        var actList = H().extractList(map.act && map.act.ok && map.act.data && (map.act.data.data || map.act.data));
+        actList.forEach(function (a) { tasks.push(Object.assign({ __group: '平台活动礼' }, a)); });
+
         el.innerHTML =
           '<div class="card card-hero">' +
             '<div style="font-size:12px;opacity:0.86;">当前可用推广金币余额</div>' +
             '<div style="font-size:28px;font-weight:900;margin-top:4px;">' + MD.esc(MD.fmtInt(bal.balance || bal.coins || bal.coin || 0)) + '</div>' +
-            '<div class="card-sub" style="color:rgba(255,255,255,0.86);margin-top:4px;">完成下方任务可实时领取金币用于项目推广</div>' +
+            '<div class="card-sub" style="color:rgba(255,255,255,0.86);margin-top:4px;">活动金币：' + MD.esc(MD.fmtInt(bal.activity_coin_balance || 0)) + ' · 完成任务可随时领取</div>' +
           '</div>' +
           (tasks.length === 0
             ? '<div class="empty-state"><div class="empty-icon">🏆</div><div class="empty-title">暂无待完成任务</div></div>'
             : tasks.map(function (t) {
+                var coins = t.prize || t.reward_coins || t.coins || t.score || 0;
                 return '<div class="list-item">' +
-                  '<div class="list-row"><div style="font-weight:700;">' + MD.esc(t.title || t.task_name || '商家任务') + '</div>' +
-                  '<span class="badge badge-amber">+' + MD.esc(t.reward_coins || t.coins || t.score || 0) + ' 金币</span></div>' +
-                  '<div class="card-sub" style="margin-top:4px;">' + MD.esc(t.desc || t.description || '') + '</div>' +
+                  '<div class="list-row"><div style="font-weight:700;flex:1;">' + MD.esc(t.task_name || t.title || '商家任务') + '</div>' +
+                  '<span class="badge badge-amber">+' + MD.esc(coins) + ' 金币</span></div>' +
+                  '<div class="card-sub" style="margin-top:4px;">[' + MD.esc(t.__group || '任务') + '] ' + MD.esc(t.desc || t.description || t.task_desc || '') + '</div>' +
                   '<div class="btn-row" style="margin-top:10px;">' +
                     '<button class="btn btn-primary btn-sm tk-claim" data-id="' + MD.esc(t.task_id || t.id || '') + '">领取奖励</button>' +
                   '</div></div>';
@@ -351,57 +381,139 @@
   };
 
   MD.Pages.invoice = function (el) {
-    el.innerHTML = H().skeletonHtml(2);
+    var queryType = 1;
     function load() {
-      MD.apiCall('mdTicket_info', { page: 1, page_size: 30 }).then(function (r) {
-        var data = H().unwrap(r) || {};
-        var list = H().extractList(data);
-        el.innerHTML = '<div class="card"><div class="list-row" style="align-items:center;"><div class="card-title">发票管理</div>' +
+      el.innerHTML =
+        '<div class="card"><div class="list-row" style="align-items:center;"><div class="card-title">发票管理</div>' +
           '<button class="btn btn-primary btn-sm" id="inv-apply">+ 申请开票</button></div>' +
-          '<div class="card-sub" style="margin-top:4px;">支持查看平台服务费发票记录与发起开票申请。</div></div>' +
-          (list.length === 0
-            ? '<div class="empty-state"><div class="empty-icon">🧾</div><div class="empty-title">暂无开票记录</div></div>'
-            : list.map(function (iv) {
-                return '<div class="list-item"><div class="list-row"><div style="font-weight:700;">' + MD.esc(iv.title || iv.company_name || '服务费发票') + '</div>' +
-                  '<span class="badge badge-blue">' + MD.esc(MD.fmtMoney(iv.money || iv.amount || 0)) + '</span></div>' +
-                  '<div class="card-sub" style="margin-top:4px;">状态: ' + MD.esc(iv.status_text || '-') + ' · ' + MD.esc(MD.fmtTime(iv.ctime)) + '</div></div>';
-              }).join(''));
-        el.querySelector('#inv-apply').onclick = function () { MD.openOriginalPage('invoice', '发票管理'); };
+          '<div class="seg-tabs" style="margin:10px 0 0;">' +
+            [[1, '可开票/记录'], [2, '开票历史']].map(function (t) {
+              return '<button class="seg-btn ' + (queryType === t[0] ? 'active' : '') + '" data-qt="' + t[0] + '">' + t[1] + '</button>';
+            }).join('') +
+          '</div></div><div id="inv-body">' + H().skeletonHtml(2) + '</div>';
+      el.querySelector('#inv-apply').onclick = function () { MD.openOriginalPage('invoice', '发票管理'); };
+      el.querySelectorAll('[data-qt]').forEach(function (b) {
+        b.onclick = function () { queryType = Number(b.getAttribute('data-qt')); load(); };
+      });
+      var host = el.querySelector('#inv-body');
+      MD.apiCall('mdTicket_manager', { query_type: queryType, page: 1, page_size: 30 }).then(function (r) {
+        var list = H().extractList(H().unwrap(r));
+        if (list.length === 0) {
+          host.innerHTML = '<div class="empty-state"><div class="empty-icon">🧾</div><div class="empty-title">暂无发票记录</div></div>';
+          return;
+        }
+        host.innerHTML = list.map(function (iv) {
+          var tno = iv.ticket_no || iv.id || '';
+          return '<div class="list-item">' +
+            '<div class="list-row"><div style="font-weight:700;">' + MD.esc(iv.title || iv.company_name || iv.pro_name || ('发票 #' + tno)) + '</div>' +
+            '<span class="badge badge-blue">' + MD.esc(MD.fmtMoney(iv.money || iv.amount || iv.ticket_money || 0)) + '</span></div>' +
+            '<div class="card-sub" style="margin-top:4px;">状态: ' + MD.esc(iv.status_text || '-') + ' · ' + MD.esc(MD.fmtTime(iv.ctime || iv.create_time)) + '</div>' +
+            (tno ? '<div class="btn-row" style="margin-top:8px;"><button class="btn btn-soft btn-sm inv-detail" data-no="' + MD.esc(tno) + '">查看票面详情</button></div>' : '') +
+          '</div>';
+        }).join('');
+        host.querySelectorAll('.inv-detail').forEach(function (b) {
+          b.onclick = function () {
+            MD.apiCall('mdTicket_info', { ticket_no: b.getAttribute('data-no') }).then(function (dr) {
+              var d = H().unwrap(dr) || {};
+              var imgs = d.ticket_imgs ? String(d.ticket_imgs).split(',').filter(Boolean) : [];
+              MD.openSheet('发票详情 #' + b.getAttribute('data-no'),
+                imgs.map(function (im) { return '<img src="' + MD.esc(H().fixImgUrl(im)) + '" style="width:100%;border-radius:10px;margin-bottom:8px;"/>'; }).join('') +
+                '<div class="card-sub">抬头：' + MD.esc(d.title || d.company_name || '-') + '<br/>金额：' + MD.esc(MD.fmtMoney(d.money || d.ticket_money || 0)) + '</div>'
+              );
+            }).catch(function (e) { MD.toast(e.message); });
+          };
+        });
       }).catch(function (err) {
-        el.innerHTML = H().errorCardHtml('invoice', '发票管理加载失败', err.message);
-        H().bindErrorActions(el, 'invoice', '发票管理', load);
+        host.innerHTML = H().errorCardHtml('invoice', '发票管理加载失败', err.message);
+        H().bindErrorActions(host, 'invoice', '发票管理', load);
       });
     }
     load();
   };
 
   MD.Pages.tax = function (el) {
+    var nowYear = new Date().getFullYear();
+    var state = { year: nowYear, quarter: 1, subjects: [], selectedSubIdx: 0 };
+    var quarters = [
+      { q: 1, label: '第一季度 (1-3月)', s: '01', e: '03' },
+      { q: 2, label: '第二季度 (4-6月)', s: '04', e: '06' },
+      { q: 3, label: '第三季度 (7-9月)', s: '07', e: '09' },
+      { q: 4, label: '第四季度 (10-12月)', s: '10', e: '12' },
+    ];
     el.innerHTML = H().skeletonHtml(2);
-    function load() {
-      MD.apiBatch([
-        { key: 'sub', method: 'getTaxSubjects', params: {} },
-        { key: 'inc', method: 'getTaxIncomes', params: { page: 1, page_size: 30 } },
-      ]).then(function (res) {
-        var map = {};
-        (res || []).forEach(function (r) { map[r.key] = r; });
-        var subs = H().extractList(map.sub && map.sub.ok && map.sub.data && (map.sub.data.data || map.sub.data));
-        var incs = H().extractList(map.inc && map.inc.ok && map.inc.data && (map.inc.data.data || map.inc.data));
-        el.innerHTML =
-          '<div class="card"><div class="list-row" style="align-items:center;"><div class="card-title">涉税信息报送</div>' +
-          '<button class="btn btn-soft btn-sm" id="tx-dl">导出明细</button></div>' +
-          '<div class="card-sub" style="margin-top:4px;">纳税主体数：' + subs.length + ' · 收入明细：' + incs.length + ' 条</div></div>' +
-          (incs.length === 0 ? '<div class="empty-state"><div class="empty-icon">📑</div><div class="empty-title">暂无涉税收入明细</div></div>' : incs.map(function (row) {
-            return '<div class="list-item"><div class="list-row"><div style="font-weight:700;">' + MD.esc(row.period || row.month || row.subject_name || '涉税周期') + '</div>' +
-              '<span class="badge badge-mint">' + MD.esc(MD.fmtMoney(row.income || row.amount || 0)) + '</span></div>' +
-              '<div class="card-sub" style="margin-top:4px;">' + MD.esc(row.subject_name || row.status_text || '') + '</div></div>';
-          }).join(''));
-        el.querySelector('#tx-dl').onclick = function () {
-          MD.apiCall('downloadTaxIncomes', {}).then(function () {
-            MD.toast('已发起涉税明细下载');
-          }).catch(function (e) { MD.toast(e.message); });
-        };
+
+    function queryIncomes() {
+      var host = el.querySelector('#tx-list');
+      var sub = state.subjects[state.selectedSubIdx];
+      if (!sub) {
+        host.innerHTML = '<div class="empty-state"><div class="empty-icon">📑</div><div class="empty-title">暂无关联纳税主体</div></div>';
+        return;
+      }
+      var qObj = quarters.find(function (x) { return x.q === state.quarter; }) || quarters[0];
+      var params = {
+        start_month: state.year + '-' + qObj.s,
+        end_month: state.year + '-' + qObj.e,
+        subject_id: sub.subject_id || sub.id || '',
+        subject_type: sub.subject_type || sub.type || '',
+        page: 1,
+        page_size: 30,
+      };
+      host.innerHTML = H().skeletonHtml(2);
+      MD.apiCall('getTaxIncomes', params).then(function (r) {
+        var list = H().extractList(H().unwrap(r));
+        if (list.length === 0) {
+          host.innerHTML = '<div class="empty-state"><div class="empty-icon">📑</div><div class="empty-title">该季度暂无涉税收入明细</div></div>';
+          return;
+        }
+        host.innerHTML = list.map(function (row) {
+          return '<div class="list-item"><div class="list-row"><div style="font-weight:700;">' + MD.esc(row.month || row.period || row.pro_name || '收入明细') + '</div>' +
+            '<span class="badge badge-mint">' + MD.esc(MD.fmtMoney(row.income || row.amount || 0)) + '</span></div>' +
+            '<div class="card-sub" style="margin-top:4px;">' + MD.esc(row.subject_name || row.status_text || '') + '</div></div>';
+        }).join('');
       }).catch(function (err) {
-        el.innerHTML = H().errorCardHtml('tax', '涉税信息加载失败', err.message);
+        host.innerHTML = H().errorCardHtml('tax', '涉税明细加载失败', err.message);
+        H().bindErrorActions(host, 'tax', '涉税信息报送', queryIncomes);
+      });
+    }
+
+    function load() {
+      MD.apiCall('getTaxSubjects', {}).then(function (r) {
+        var subs = H().extractList(H().unwrap(r));
+        state.subjects = subs;
+        el.innerHTML =
+          '<div class="card">' +
+            '<div class="card-head"><div class="card-title">涉税信息报送</div><button class="btn btn-soft btn-sm" id="tx-dl">导出明细</button></div>' +
+            '<div class="field"><label class="field-label">纳税主体</label><select id="tx-sub" class="select">' +
+              (subs.length === 0 ? '<option value="">无可用主体</option>' : subs.map(function (s, i) {
+                return '<option value="' + i + '">' + MD.esc(s.subject_name || s.name || ('主体 #' + (i + 1))) + '</option>';
+              }).join('')) +
+            '</select></div>' +
+            '<div style="display:flex;gap:8px;">' +
+              '<select id="tx-year" class="select" style="flex:1;">' +
+                [nowYear, nowYear - 1, nowYear - 2].map(function (y) { return '<option value="' + y + '">' + y + '年</option>'; }).join('') +
+              '</select>' +
+              '<select id="tx-q" class="select" style="flex:1.4;">' +
+                quarters.map(function (q) { return '<option value="' + q.q + '">' + q.label + '</option>'; }).join('') +
+              '</select>' +
+            '</div>' +
+          '</div><div id="tx-list"></div>';
+
+        el.querySelector('#tx-sub').onchange = function (e) { state.selectedSubIdx = Number(e.target.value) || 0; queryIncomes(); };
+        el.querySelector('#tx-year').onchange = function (e) { state.year = Number(e.target.value) || nowYear; queryIncomes(); };
+        el.querySelector('#tx-q').onchange = function (e) { state.quarter = Number(e.target.value) || 1; queryIncomes(); };
+        el.querySelector('#tx-dl').onclick = function () {
+          var sub = state.subjects[state.selectedSubIdx];
+          var qObj = quarters.find(function (x) { return x.q === state.quarter; }) || quarters[0];
+          MD.apiCall('downloadTaxIncomes', {
+            start_month: state.year + '-' + qObj.s,
+            end_month: state.year + '-' + qObj.e,
+            subject_id: sub ? (sub.subject_id || sub.id) : '',
+            subject_type: sub ? (sub.subject_type || sub.type) : '',
+          }).then(function () { MD.toast('已发起涉税明细下载'); }).catch(function (e) { MD.toast(e.message); });
+        };
+        queryIncomes();
+      }).catch(function (err) {
+        el.innerHTML = H().errorCardHtml('tax', '涉税主体加载失败', err.message);
         H().bindErrorActions(el, 'tax', '涉税信息报送', load);
       });
     }
@@ -409,23 +521,22 @@
   };
 
   MD.Pages.shop_cert = function (el) {
-    el.innerHTML = H().skeletonHtml(2);
-    function load() {
-      MD.apiCall('getShopInfo', {}).then(function (r) {
-        var info = H().unwrap(r) || {};
-        el.innerHTML = '<div class="card"><div class="card-head"><div class="card-title">开店证明与主体信息</div>' +
-          '<button class="btn btn-soft btn-sm" id="sc-cert-orig">下载证明原件</button></div>' +
-          '<div class="kv-grid">' +
-            '<div class="kv-item"><div class="kv-k">店铺/发起人名称</div><div class="kv-v">' + MD.esc(info.shop_name || info.name || MD.Store.user.nickname || '-') + '</div></div>' +
-            '<div class="kv-item"><div class="kv-k">认证状态</div><div class="kv-v">' + MD.esc(info.auth_status_text || info.status_text || '已认证') + '</div></div>' +
-          '</div></div>';
-        el.querySelector('#sc-cert-orig').onclick = function () { MD.openOriginalPage('shop_cert', '开店证明'); };
-      }).catch(function (err) {
-        el.innerHTML = H().errorCardHtml('shop_cert', '开店证明加载失败', err.message);
-        H().bindErrorActions(el, 'shop_cert', '开店证明', load);
-      });
-    }
-    load();
+    el.innerHTML =
+      '<div class="card">' +
+        '<div class="card-head"><div class="card-title">📜 摩点平台开店证明</div><span class="badge badge-mint">官方PDF</span></div>' +
+        '<div class="card-sub" style="margin-bottom:14px;">一键下载摩点官方签章的平台开店经营证明PDF原件至本地 Download/ModianMerchant/ 目录。</div>' +
+        '<div class="btn-row">' +
+          '<button class="btn btn-primary" style="flex:1;" id="sc-cert-dl">下载开店证明 PDF</button>' +
+          '<button class="btn btn-outline" id="sc-cert-orig">原版页</button>' +
+        '</div>' +
+      '</div>';
+    el.querySelector('#sc-cert-orig').onclick = function () { MD.openOriginalPage('shop_cert', '开店证明'); };
+    el.querySelector('#sc-cert-dl').onclick = function () {
+      MD.toast('正在获取开店证明PDF...');
+      MD.apiCall('downloadShopCertificate', { __fileName: '摩点平台开店证明.pdf' }).then(function () {
+        MD.toast('开店证明PDF已保存至下载目录');
+      }).catch(function (e) { MD.toast('下载失败: ' + e.message); });
+    };
   };
 
   // ================= 8. 发起/编辑项目、补充协议与其余全量子站 =================

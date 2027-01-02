@@ -261,6 +261,35 @@
     sheet: null, // { title, html, onMount, onClose }
   };
 
+  function dedupeProjects(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    var idxMap = {};
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (!p || typeof p !== 'object') continue;
+      var rawId = p.id != null ? String(p.id).trim() : '';
+      var id = (rawId && rawId !== '0') ? rawId : '';
+      var rawTemp = p.temp_id != null ? String(p.temp_id).trim() : '';
+      var tempId = (rawTemp && rawTemp !== '0') ? rawTemp : '';
+      var key = id ? ('id:' + id) : (tempId ? ('temp:' + tempId) : ('name:' + String(p.name || '')));
+      var norm = Object.assign({}, p, { id: id, temp_id: tempId });
+      if (idxMap[key] != null) {
+        var prev = out[idxMap[key]];
+        out[idxMap[key]] = Object.assign({}, norm, prev, {
+          cover: prev.cover || norm.cover,
+          name: prev.name || norm.name,
+          status_text: prev.status_text || norm.status_text,
+          status_code: prev.status_code !== -999 ? prev.status_code : norm.status_code,
+        });
+      } else {
+        idxMap[key] = out.length;
+        out.push(norm);
+      }
+    }
+    return out;
+  }
+
   function getProId() {
     var p = Store.currentProject;
     if (!p) return '';
@@ -676,6 +705,7 @@
     isMenuAllowed: isMenuAllowed,
     statusInfo: statusInfo,
     buildOriginalUrl: buildOriginalUrl,
+    dedupeProjects: dedupeProjects,
     getProId: getProId,
     esc: esc,
     fmtMoney: fmtMoney,

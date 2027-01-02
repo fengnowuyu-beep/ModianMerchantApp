@@ -441,14 +441,14 @@
     if (typeof snap.unreadIm === 'number') MD.Store.unreadIm = snap.unreadIm;
 
     if (Array.isArray(snap.projects) && snap.projects.length > 0) {
-      MD.Store.projects = snap.projects;
+      MD.Store.projects = MD.dedupeProjects(snap.projects);
       var savedId = '';
       try { savedId = localStorage.getItem('md_v2_last_pro_id') || ''; } catch (_) {}
       var curId = MD.getProId() || savedId || snap.currentProjectId || '';
-      var matched = snap.projects.find(function (p) {
-        return String(p.id) === String(curId) || String(p.temp_id) === String(curId);
+      var matched = MD.Store.projects.find(function (p) {
+        return (p.id && String(p.id) === String(curId)) || (p.temp_id && String(p.temp_id) === String(curId));
       });
-      MD.Store.currentProject = matched || snap.currentProject || snap.projects[0];
+      MD.Store.currentProject = matched || snap.currentProject || MD.Store.projects[0];
     } else if (snap.currentProject && !MD.Store.currentProject) {
       MD.Store.currentProject = snap.currentProject;
     }

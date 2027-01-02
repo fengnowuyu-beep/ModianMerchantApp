@@ -196,23 +196,53 @@
 
   function normalizeProject(raw) {
     if (!raw || typeof raw !== 'object') return null;
-    var id = raw.id != null ? String(raw.id) : (raw.pro_id != null ? String(raw.pro_id) : '');
-    var tempId = raw.temp_id != null ? String(raw.temp_id) : '';
+    var rawId = raw.id != null ? String(raw.id).trim() : (raw.pro_id != null ? String(raw.pro_id).trim() : '');
+    var id = (rawId && rawId !== '0') ? rawId : '';
+    var rawTemp = raw.temp_id != null ? String(raw.temp_id).trim() : '';
+    var tempId = (rawTemp && rawTemp !== '0') ? rawTemp : '';
     var name = String(raw.name || raw.pro_name || raw.title || '').trim();
     if (!id && !tempId && !name) return null;
+    var rawCover = String(raw.logo || raw.cover || raw.pc_cover || raw.mobile_cover || raw.pro_pic || '').trim();
+    if (rawCover.indexOf('//') === 0) rawCover = 'https:' + rawCover;
+    else if (rawCover.indexOf('http://') === 0) rawCover = 'https://' + rawCover.slice(7);
     return {
       id: id,
       temp_id: tempId,
       name: name || ('项目 ' + (id || tempId)),
-      cover: String(raw.logo || raw.cover || raw.pc_cover || raw.mobile_cover || raw.pro_pic || ''),
+      cover: rawCover,
       status_code: raw.status_code != null ? Number(raw.status_code) : -999,
       status_text: String(raw.status || raw.status_str || raw.status_text || ''),
       pro_class: raw.pro_class != null ? String(raw.pro_class) : '',
       backer_money: raw.backer_money != null ? raw.backer_money : (raw.goal_money || ''),
-      install_money: raw.install_money != null ? raw.install_money : '',
+      install_money: raw.install_money != null ? raw.install_money : (raw.goal || ''),
       backer_count: raw.backer_count != null ? raw.backer_count : '',
       rate: raw.rate != null ? raw.rate : '',
       end_time: raw.end_time || '',
+    };
+  }
+
+  function projectDedupeKey(norm) {
+    if (norm.id) return 'id:' + norm.id;
+    if (norm.temp_id) return 'temp:' + norm.temp_id;
+    return 'name:' + norm.name;
+  }
+
+  function mergeProjectFields(base, incoming) {
+    if (!base) return incoming;
+    if (!incoming) return base;
+    return {
+      id: base.id || incoming.id,
+      temp_id: base.temp_id || incoming.temp_id,
+      name: base.name && base.name.indexOf('项目 ') !== 0 ? base.name : (incoming.name || base.name),
+      cover: base.cover || incoming.cover,
+      status_code: base.status_code !== -999 ? base.status_code : incoming.status_code,
+      status_text: base.status_text || incoming.status_text,
+      pro_class: base.pro_class || incoming.pro_class,
+      backer_money: base.backer_money !== '' ? base.backer_money : incoming.backer_money,
+      install_money: base.install_money !== '' ? base.install_money : incoming.install_money,
+      backer_count: base.backer_count !== '' ? base.backer_count : incoming.backer_count,
+      rate: base.rate !== '' ? base.rate : incoming.rate,
+      end_time: base.end_time || incoming.end_time,
     };
   }
 
@@ -248,16 +278,19 @@
     var loggedIn = Boolean(hasAuthTokenCookie() || userId);
 
     var merged = [];
-    var seen = {};
+    var seenIdx = {};
     function pushList(arr) {
       if (!Array.isArray(arr)) return;
       for (var i = 0; i < arr.length; i++) {
         var norm = normalizeProject(arr[i]);
         if (!norm) continue;
-        var key = (norm.id || '') + '|' + (norm.temp_id || '');
-        if (seen[key]) continue;
-        seen[key] = true;
-        merged.push(norm);
+        var key = projectDedupeKey(norm);
+        if (seenIdx[key] != null) {
+          merged[seenIdx[key]] = mergeProjectFields(merged[seenIdx[key]], norm);
+        } else {
+          seenIdx[key] = merged.length;
+          merged.push(norm);
+        }
       }
     }
     pushList(projState.firstProList);
@@ -265,10 +298,12 @@
 
     var curProInfo = projState.proInfo || {};
     var curNorm = normalizeProject(curProInfo.info);
-    if (curNorm && curNorm.id) {
-      var ck = curNorm.id + '|' + curNorm.temp_id;
-      if (!seen[ck]) {
-        seen[ck] = true;
+    if (curNorm && (curNorm.id || curNorm.temp_id)) {
+      var ck = projectDedupeKey(curNorm);
+      if (seenIdx[ck] != null) {
+        merged[seenIdx[ck]] = mergeProjectFields(merged[seenIdx[ck]], curNorm);
+      } else {
+        seenIdx[ck] = merged.length;
         merged.unshift(curNorm);
       }
     }
@@ -863,8 +898,11 @@
       // 如果返回的是 Blob（例如下载接口），自动转 Base64 落盘并返回元信息
       if (res && typeof g.Blob === 'function' && res instanceof g.Blob) {
         return blobToBase64(res).then(function (b64) {
-          var fname = (params && params.__fileName) || ('modian_export_' + Date.now() + '.xlsx');
-          var mime = res.type || 'application/octet-stream';
+          var defaultName = method === 'downloadShopCertificate'
+            ? '摩点平台开店证明.pdf'
+            : ('modian_export_' + Date.now() + '.xlsx');
+          var fname = (params && params.__fileName) || defaultName;
+          var mime = res.type || (fname.indexOf('.pdf') !== -1 ? 'application/pdf' : 'application/octet-stream');
           sendBase64FileToNative(fname, mime, b64);
           return { __blobSaved: true, fileName: fname, mimeType: mime, size: res.size };
         });
