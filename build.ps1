@@ -7,8 +7,8 @@
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-$VersionCode = 6
-$VersionName = "1.2.2"
+$VersionCode = 7
+$VersionName = "2.0.0"
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $JdkBin = if ($env:JAVA_HOME -and (Test-Path "$env:JAVA_HOME\bin\javac.exe")) { "$env:JAVA_HOME\bin" } else { "D:\Tools\dsh-android\jdk\bin" }

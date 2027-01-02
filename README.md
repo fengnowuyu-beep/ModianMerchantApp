@@ -2,131 +2,108 @@
   <img src="docs/logo.png" width="108" alt="摩点·听枫商家版 Logo" />
 </p>
 
-# 摩点·听枫商家版（ModianMerchantApp）
+# 摩点·听枫商家版 v2.0（ModianMerchantApp）
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-00C4A1.svg)
 ![Platform: Android](https://img.shields.io/badge/Platform-Android%207.0%2B%20(API%2024--34)-2563EB.svg)
-![Latest Release](https://img.shields.io/github/v/release/fengnowuyu-beep/ModianMerchantApp?color=FF9A2B&label=Release)
+![Version: v2.0.0](https://img.shields.io/badge/Version-v2.0.0-00C4A1.svg)
 
-面向摩点创作者/商家的**非官方第三方安卓管理辅助浏览器**。底层基于增强型Android WebView完整承载摩点官方网页后台（`member.modian.com`及客服/账户等相关子域），外层采用纯原生Android界面包装，解决手机浏览器打开PC固定宽度后台错乱、客服页面难以操作、多窗口跳转失效、导出Excel失败、多账号切换繁琐等问题。
+面向摩点创作者/商家的**非官方第三方安卓移动商管客户端**。v2.0完成彻底的**双WebView前后端分离重构**：
+- **前台全新重绘UI（`UiWebView`）**：彻底抛弃“在PC网页上打CSS补丁”的旧模式，按真正的手机App体验从零重绘清新浅色现代商管界面，覆盖全部38个后台模块；
+- **后台本地隐藏引擎（`EnginePoolManager`）**：摩点官方原版网页退居手机本地后台运行，负责维持登录态Cookie、合法执行官方页面内置读写接口、保持融云客服（`RongIM`）实时长连接；**零外部中转服务器、零私有签名代码复制、账号凭据100%留在本机**；
+- **全量读写闭环+原版安全舱兜底**：支持用户主动触发的全部读/写操作（订单查询与导出、单笔与Excel批量发货、售后审批、工单回复、移动端图文富文本发更新、客服实时文字/图片/卡片收发、问答/解锁目标/任务金币/投票/活动报名等）；遇到登录滑块验证或极端情况可一键切出原版安全舱应急。
 
 > [!IMPORTANT]
 > **非官方与商标免责声明（Unofficial Disclaimer）**
 >
 > - 本项目为独立的开源第三方创作者辅助工具，**与摩点官方（北京摩点会想科技有限公司）无任何隶属、授权、背书或合作关系**。
 > - **「摩点」名称及相关商标、平台界面与服务内容权利均归其原权利人所有。**
-> - 本软件不包含、不复制、不分发摩点任何私有前端源码、接口签名算法或官方素材；所有移动端优化均通过前端CSS重排与标准WebView容器实现。
-> - 本项目按`MIT License`以「现状（AS IS）」开源提供，仅作学习与创作者日常移动办公辅助之用，使用风险自担；**应用绝不会自动提交、修改或删除你摩点后台的任何项目、订单或消息已读状态**。
+> - 本软件不包含、不复制、不分发摩点任何私有前端源码或接口签名算法；所有业务请求均在用户本机后台隐藏WebView加载的官方网页运行时内合法触发。
+> - 本项目按`MIT License`以「现状（AS IS）」开源提供。**支持用户主动点击触发的完整读/写操作，但绝不会背着用户自动提交、修改或删除后台任何数据。**
 
 ---
 
-## 一、下载与安装
+## 一、v2.0 核心架构亮点
 
-- **直接下载最新APK**：前往[GitHub Releases](https://github.com/fengnowuyu-beep/ModianMerchantApp/releases/latest)下载`ModianMerchant-vX.Y.Z.apk`。
-- **系统要求**：Android7.0（API24）及以上（`targetSdkVersion=34`，`compileSdkVersion=35`）。
-- **包名**：`com.maplewhisper.modianmerchant`
-- **体积**：约140KB（纯Android Framework编写，零第三方臃肿SDK）。
-- **权限说明**（最小化）：
-  - `INTERNET` / `ACCESS_NETWORK_STATE`：加载摩点官方网页后台及检查GitHub Release更新。
-  - `REQUEST_INSTALL_PACKAGES`：仅用于用户主动点击「立即下载安装」新版APK时调起系统安装器覆盖升级。
-  - `WRITE_EXTERNAL_STORAGE`（`maxSdkVersion="28"`）：仅限Android9及以下下载导出文件；Android10+走`MediaStore.Downloads`无需存储权限。
+1. **三层彻底解耦架构**（详见[docs/V2_ARCHITECTURE_AND_API_CONTRACT.md](docs/V2_ARCHITECTURE_AND_API_CONTRACT.md)）
+   - **前台全新UI层（`assets/ui/`）**：通过虚拟同源`https://ui.modianmerchant.local/`加载本地独立移动端前端，采用清新薄荷青绿浅色卡片设计系统，支持原生级底部6Tab、项目切换抽屉、轻量SVG趋势折线图、移动端图文富文本编辑器与三层客服聊天室。
+   - **Android原生中枢层（Java）**：双向异步RPC消息总线、多账号Android Keystore AES-GCM加密保险库、MediaStore大文件与CSV/Excel导出分享、原生相册/文件上传、GitHub Release应用内更新与原版安全舱调度。
+   - **后台隐藏引擎池（`member` / `im` / `subsite`）**：主业务引擎常驻、客服引擎独立保活不断线、子站引擎按需加载；通过Webpack运行时特征自动发现绑定官方页面API，天然抗前端发版Hash变化。
 
----
+2. **全量38个后台模块全读写覆盖**
+   - **项目核心**：项目概览（进度环/快捷入口/售后电话修改）、数据分析（SVG趋势图）、解锁目标（增改）、常见问题（增删改）、编辑/发起项目、前台主页。
+   - **订单与履约**：订单管理（筛选/搜索/详情复制/导出）、发货管理（单笔填单/Excel批量上传）、ERP发货（SKU映射读写）、售后管理（同意/驳回审批）、工单管理（异常回复）、结算管理与费率、客户分组。
+   - **内容与运营**：项目更新（已发布/草稿/待发布管理）、创建更新（移动端图文富文本编辑器+选图插入+草稿/定时/发布）、宣传与达人推广链接、抽奖与种草、投票问卷、商品管理、任务中心（一键领金币）、推广记录与服务、活动报名。
+   - **在线客服与财务子站**：在线客服（独立保活三层手机聊天室：会话列表/气泡消息与发图发卡片/买家订单）、聊天记录、智能客服、客服管理、站内通知、收款账户、发票管理、涉税信息报送、开店证明、补充协议、我的小店、公共文档下载、实名认证、运营指南与平台规则。
 
-## 二、核心功能一览
-
-### 1. 底部6Tab原生导航+项目切换胶囊
-- 底部固定6Tab：**`概览` | `订单` | `履约` | `运营` | `客服` | `工作台`**，实时未读消息角标直接显示在「客服」Tab上。
-- 顶栏左上角**项目切换胶囊**自动只读同步账号下的全部项目（带封面、状态色标与搜索），跨项目切换时智能保留当前子模块（例如在订单页切项目直达新项目订单；若目标项目状态未开放该功能则自动回概览并友好提示）。
-- 工作台页以原生双列卡片聚合30+后台模块，严格遵循摩点项目状态权限规则（众筹中/预热/众筹成功/草稿/微打赏）。
-
-### 2. 全站移动端自适应+PC原版随时互切
-- 默认「**适配模式**」：自动隐藏PC顶栏、左侧栏、页脚与桌面悬浮窗，将60+业务chunk中`800px~1680px`固定大宽容器重排为手机自适应布局；Element Plus表格支持横向滑屏，弹窗/抽屉/日期选择器自动限宽，创建更新页TinyMCE与预览区改为上下竖排。
-- 点击右上角「适配」按钮可随时切回「**PC原版模式**」（支持双指缩放）。
-- 自动处理空父路由重定向至首个项目概览，修复点掉通知后主面板空白问题；纯前端记忆已关闭/查看的通知指纹24小时（不调用后台「设为已读」接口），切换页面不再重复弹出同一条通知。
-
-### 3. 客服全系页面深度移动端适配
-- 底部独立「**客服**」Tab集成：`在线客服`（`/RongIM`）、`聊天记录`、`智能客服`、`客服管理`、`站内通知`。
-- **`RongIM`单屏三视图切换**：手机上自动拆分为**会话列表 ⇄ 对话窗口 ⇄ 买家订单**三层视图，支持物理返回键逐级回退。
-- **注入手机「发送」按钮**：在输入框右下角补充绿色「发送」按钮，解决PC原版仅能按Enter发送的问题；同步限宽商品/众筹/历史消息/视频等弹窗。
-
-### 4. 多账号本机加密保存与一键切换
-- 顶栏右上角（登录页同样可用）与工作台顶部均提供**「切换账号」**入口。
-- 已登录账号自动保存多域Cookie会话快照，支持**免密秒切**；同时支持**预存备注/手机号/密码**并在登录页一键自动填入。
-- 所有敏感字段（密码、Cookie快照）均经**Android Keystore `AES/GCM/NoPadding`本机加密存储**在App私有目录，**绝不上传任何第三方服务器**。
-
-### 5. 上传/下载与GitHub Release内更新
-- **文件上传**：支持图片、Excel（`.xlsx`/`.xls`/`.csv`）、PDF及多选上传，修复Android WebView取消选择后无法再次触发文件框的问题。
-- **导出下载**：同时支持HTTP带Cookie直下与JS Blob/`data:`分片导出（512KB/片规避Android Binder1MB限制，兼容中文CSV与大体积Excel），Android10+保存到`Download/ModianMerchant/`并支持底部快捷条一键**打开/分享**。
-- **应用内更新检测**：
-  - 更新源直连本仓库`https://api.github.com/repos/fengnowuyu-beep/ModianMerchantApp/releases/latest`；
-  - 启动3秒后后台静默检查（12小时冷却，支持「忽略此版本」）；也可在**工作台→检查版本更新**或**顶栏更多(`⋮`)→检查版本更新**手动触发；
-  - 发现新版支持**应用内带进度条下载APK并自动调起系统安装器覆盖升级**（同步备份至`Download/ModianMerchant/`），并提供「浏览器下载」兜底。
+3. **多账号加密保险库与原版安全舱**
+   - 已登录账号自动捕获多域Cookie快照实现**免密秒切**；支持预存备注/手机号/密码在登录安全舱自动预填；全部敏感字段经**Android Keystore `AES/GCM/NoPadding`本机加密**。
+   - 顶栏右上角常驻「**原版**」安全舱入口：登录验证码自动唤起并在登录成功后自动收起切回新版；任何页面需要复杂原版操作时均可一键切出应急。
 
 ---
 
-## 三、隐私与安全架构
-
-1. **零凭据硬编码**：源码、测试与公开仓库均不包含任何真实账号、手机号、Token或正式签名私钥（`keystore/`已被`.gitignore`严格排除）。
-2. **只读辅助原则**：注入脚本[modian_bridge.js](assets/modian_bridge.js)仅执行UI重排、只读状态读取、路由跳转、纯前端通知隐藏与文件导出拦截，严禁自动发起任何修改/删除/设为已读等业务写请求。
-3. **本地加密存储**：多账号快照与预存密码仅存放于手机本机私有存储，并由Android Keystore AES-256-GCM密钥保护。
-4. **安全安装通道**：应用内更新APK仅通过纯原生[ApkInstallProvider.java](src/com/maplewhisper/modianmerchant/ApkInstallProvider.java)以只读方式暴露缓存目录`updates/`内的`.apk`文件（带规范路径校验防路径穿越）。
-
----
-
-## 四、目录结构
+## 二、目录结构
 
 ```text
 ModianMerchantApp/
-├── .gitignore                         # 严格排除私钥、构建缓存与成品APK
-├── LICENSE                            # MIT License
 ├── AndroidManifest.xml
-├── build.ps1                          # 零Gradle一键编译、对齐、签名与验签脚本
-├── README.md
+├── build.ps1                                   # 零Gradle一键编译、对齐、签名与验签脚本
+├── docs/
+│   ├── logo.png
+│   └── V2_ARCHITECTURE_AND_API_CONTRACT.md     # v2.0 双WebView架构蓝图与全站接口契约
 ├── assets/
-│   ├── modian_mobile.css              # 全站60+业务chunk+客服全系移动端重排CSS
-│   └── modian_bridge.js               # 只读同步+通知记忆+首页自愈+RongIM三视图+Blob导出+登录预填
-├── res/                               # 纯原生Framework矢量图标（含自定义Adaptive Icon）、配色与布局
+│   ├── engine_runtime.js                       # 后台隐藏引擎统一运行时（API自发现+RPC+RongIM+子站桥接）
+│   ├── ui/                                     # 全新重绘清新浅色移动端前端（零外部CDN依赖）
+│   │   ├── index.html
+│   │   ├── styles.css
+│   │   ├── core.js                             # 双向RPC总线、权限矩阵、SVG图表、原生弹窗组件
+│   │   ├── pages_core.js                       # 概览/订单/发货/ERP/售后/工单/结算/分析/更新编辑器/问答/链接
+│   │   ├── pages_service.js                    # 在线客服三层聊天室/站内通知/通用跨域子站读写引擎
+│   │   ├── pages_operate.js                    # 运营工具/财务账户/项目发起/长尾子站全量模块
+│   │   └── app.js                              # 6Tab主壳、工作台、登录欢迎页、返回键路由栈
+│   ├── modian_bridge.js                        # 原版安全舱应急辅助脚本
+│   └── modian_mobile.css                       # 原版安全舱应急样式表
 ├── src/com/maplewhisper/modianmerchant/
-│   ├── AccountVaultManager.java       # 多账号Keystore AES-GCM加密保险库
-│   ├── ApkInstallProvider.java        # 纯原生更新APK只读ContentProvider
-│   ├── AppUpdateChecker.java          # GitHub Release检测、下载与覆盖安装
+│   ├── MainActivity.java                       # v2.0 双WebView总控与原生能力中枢
+│   ├── EnginePoolManager.java                  # 后台隐藏三引擎池与安全舱调度器
+│   ├── UiWebViewManager.java                   # 前台虚拟同源本地UI容器
+│   ├── AccountVaultManager.java                # 多账号Keystore AES-GCM加密保险库
+│   ├── AppUpdateChecker.java                   # GitHub Release检测、下载与覆盖安装
+│   ├── ApkInstallProvider.java                 # 只读更新APK安装通道
+│   ├── DownloadStoreHelper.java                # MediaStore导出下载与打开/分享管理
+│   ├── ModianRoutes.java                       # 全站路由目录、状态码与权限矩阵
+│   ├── ProjectModel.java
 │   ├── AssetUtils.java
-│   ├── DownloadStoreHelper.java       # MediaStore下载与打开/分享管理
-│   ├── ImageLoader.java               # 轻量LRU异步封面图加载
-│   ├── MainActivity.java              # 6Tab原生壳、弹窗与交互中枢
-│   ├── ModianJsBridge.java            # 只读状态桥接与分片导出接收
-│   ├── ModianRoutes.java              # 全站路由表、状态码与权限矩阵
-│   ├── ModianWebViewManager.java      # WebView配置、Cookie快照恢复、多窗口与上传拦截
-│   └── ProjectModel.java
+│   └── ImageLoader.java
 └── tests/
-    ├── test_bridge.mjs                # Node自动化测试（13/13 通过）
-    └── RouteAndModelTest.java         # JDK单元测试（72项断言通过）
+    ├── test_v2_engine_and_ui.mjs               # v2.0 引擎运行时与全新UI自动化测试
+    ├── test_bridge.mjs                         # 安全舱兼容脚本测试
+    └── RouteAndModelTest.java                  # JDK核心路由/账号/更新单元测试
 ```
 
 ---
 
-## 五、从源码构建与运行测试
+## 三、从源码构建与运行测试
 
-本项目无需Gradle，仅需**JDK17+**、**Android SDK（API35、`build-tools 35.0.0`）**及**Python3**即可秒级构建：
-
-1. 可通过环境变量`JAVA_HOME`、`ANDROID_SDK_ROOT`（或`ANDROID_HOME`）指定本机工具链路径。
-2. 开源克隆者直接运行`build.ps1`会自动在本地未跟踪的`keystore/debug-local.jks`生成测试密钥完成签名；正式维护者可通过本地未入库的`keystore/signing.local.json`或环境变量`MODIAN_KS_PATH`/`MODIAN_KS_ALIAS`/`MODIAN_KS_PASS`使用正式签名密钥。
+仅需**JDK17+**、**Android SDK（API35、`build-tools 35.0.0`）**、**Python3**与**Node.js**：
 
 ```powershell
-# 一键编译、对齐、签名与验签
+# 1. 一键编译、对齐、签名与验签
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
-# 运行JS桥接与CSS测试
+# 2. 运行 v2.0 引擎与全新前端自动化测试
+node .\tests\test_v2_engine_and_ui.mjs
+
+# 3. 运行原版安全舱脚本测试
 node .\tests\test_bridge.mjs
 
-# 运行Java单元测试（替换为你本机的JDK与android.jar路径）
+# 4. 运行 Java 核心单元测试
 javac -encoding UTF-8 -cp "build\classes;$env:ANDROID_SDK_ROOT\platforms\android-35\android.jar" -d build\test-classes tests\RouteAndModelTest.java
 java -cp "build\classes;build\test-classes;$env:ANDROID_SDK_ROOT\platforms\android-35\android.jar" RouteAndModelTest
 ```
 
 ---
 
-## 六、开源协议
+## 四、开源协议
 
 本项目基于[MIT License](LICENSE)开源。
